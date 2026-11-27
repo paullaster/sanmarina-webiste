@@ -18,7 +18,7 @@ const sora = Sora({
   display: "swap",
 });
 
-const title = "San Marina Engineering | SM Engineering | SM Solar Kenya";
+const title = "SM Engineering Limited | Solar & Electrical Kenya";
 
 export const viewport: Viewport = {
   themeColor: [
@@ -36,10 +36,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: title,
-    template: `%s | San Marina Engineering`,
+    template: `%s | SM Engineering Limited`,
   },
   description: siteConfig.longDescription,
-  applicationName: "San Marina Engineering",
+  applicationName: "SM Engineering Limited",
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: "San Marina Engineering",
+    title: "SM Engineering Limited",
     statusBarStyle: "default",
   },
   other: {
@@ -123,7 +123,7 @@ export const metadata: Metadata = {
     "msapplication-TileColor": "#004126",
     "msapplication-TileImage": "/mstile-150x150.png",
     "msapplication-config": "/browserconfig.xml",
-    "apple-mobile-web-app-title": "San Marina",
+    "apple-mobile-web-app-title": "SM Engineering Limited",
   },
   icons: {
     icon: [
@@ -155,6 +155,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en-KE"
       className={`${manrope.variable} ${sora.variable} h-full scroll-smooth antialiased`}
     >
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-WRQJNC2B"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col overflow-x-hidden">
         <CartProvider>
           <SkipLink />

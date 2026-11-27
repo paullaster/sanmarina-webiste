@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const insight = getInsightBySlug(slug);
   if (!insight) return {};
   return buildPageMetadata({
-    title: `${insight.title} | SM Solar & Electrical`,
+    title: `${insight.title} | SM Engineering Limited`,
     description: insight.summary,
     path: `/insights/${insight.id}`,
     type: "article",
@@ -44,7 +44,7 @@ export default async function InsightArticlePage({ params }: Props) {
     <SiteShell mainLabel={insight.title}>
       <JsonLd
         data={buildWebPageJsonLd({
-          title: `${insight.title} | SM Solar & Electrical`,
+          title: `${insight.title} | SM Engineering Limited`,
           description: insight.summary,
           path: `/insights/${insight.id}`,
           breadcrumbs,

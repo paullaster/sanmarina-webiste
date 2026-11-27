@@ -43,8 +43,8 @@ export function ContactForm() {
 
     const payload = {
       access_key: accessKey,
-      subject: "SM Solar & Electrical — site assessment request",
-      from_name: "SM Solar & Electrical Website",
+      subject: "SM Engineering Limited — site assessment request",
+      from_name: "SM Engineering Limited Website",
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
       phone: String(formData.get("phone") ?? ""),

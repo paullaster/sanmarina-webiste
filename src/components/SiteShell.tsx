@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 export function SiteShell({
   children,
-  mainLabel = "San Marina Engineering main content",
+  mainLabel = "SM Engineering Limited main content",
 }: {
   children: ReactNode;
   mainLabel?: string;

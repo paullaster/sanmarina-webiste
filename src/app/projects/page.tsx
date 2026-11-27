@@ -16,7 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function ProjectsPage() {
   return (
-    <SiteShell mainLabel="SM Solar & Electrical projects">
+    <SiteShell mainLabel="SM Engineering Limited projects">
       <JsonLd
         data={buildWebPageJsonLd({
           title: pageSeo.projects.title,

@@ -1,10 +1,10 @@
 /** Site content aligned to SM_Solar_Electrical_Proposed_Website-4.md */
 
 export const company = {
-  name: "San Marina Engineering Limited",
-  publicName: "SM Solar & Electrical",
-  shortName: "SM Solar & Electrical",
-  brandLine: "SM Solar & Electrical",
+  name: "SM Engineering Limited",
+  publicName: "SM Engineering Limited",
+  shortName: "SM Engineering Limited",
+  brandLine: "SM Engineering Limited",
   tagline: "Engineered Power. Reliable Results.",
   supportingTagline: "Building a Sustainable Future.",
   headline: "Engineered Power. Reliable Results.",
@@ -13,7 +13,7 @@ export const company = {
   positioning:
     "We design, deliver and support reliable solar, electrical and energy-storage systems for homes, businesses and institutions.",
   blurb:
-    "SM Solar & Electrical is the renewable energy and electrical solutions business of San Marina Engineering Limited. We combine electrical engineering expertise, renewable-energy experience and practical project delivery to provide reliable power solutions for homes, businesses and institutions.",
+    "SM Engineering Limited provides renewable energy and electrical solutions. We combine electrical engineering expertise, renewable-energy experience and practical project delivery to provide reliable power solutions for homes, businesses and institutions.",
   proofLine: "Solar Energy | Critical Power | Electrical Engineering",
   processLine: "Understand · Engineer · Deliver · Support",
   mission:
@@ -60,7 +60,7 @@ export const brandLogo = {
   src: "/brand/sm-solar-electrical.avif",
   webp: "/brand/sm-solar-electrical.webp",
   png: "/brand/sm-solar-electrical.png",
-  alt: "SM Solar & Electrical — San Marina Engineering Limited",
+  alt: "SM Engineering Limited",
   width: 800,
   height: 471,
 } as const;
@@ -73,7 +73,7 @@ const projectImage = (path: string, alt: string) => ({
 export const siteImages = {
   rooftopSolarCrew: projectImage(
     "site/solar-installation-work",
-    "SM Solar & Electrical crew installing a commercial rooftop solar array in Kenya",
+    "SM Engineering Limited crew installing a commercial rooftop solar array in Kenya",
   ),
   westernFresh: projectImage(
     "projects/western-fresh/cover-solar",
@@ -145,7 +145,7 @@ export const siteImages = {
   ),
   kikuyuTeam: projectImage(
     "projects/kikuyu/team",
-    "SM Solar & Electrical technicians commissioning the inverter at the Kikuyu project",
+    "SM Engineering Limited technicians commissioning the inverter at the Kikuyu project",
   ),
   kikuyuWiring: projectImage(
     "projects/kikuyu/wiring",
@@ -193,7 +193,7 @@ export const siteImages = {
   ),
   basangaInnCover: projectImage(
     "projects/basanga-inn/cover",
-    "SM Solar & Electrical mark, shown until photographs of the Basanga Inn works are added",
+    "SM Engineering Limited mark, shown until photographs of the Basanga Inn works are added",
   ),
   transformerInspection: projectImage(
     "site/transformer-inspection",
@@ -439,7 +439,7 @@ export const featuredProjects = [
     summary: "A 10 kW solar power system at a home in Kikuyu, Kiambu County.",
     requirement: "A residential solar installation in Kikuyu, Kiambu County.",
     approach:
-      "A 10 kW solar power system with a hybrid inverter and lithium-ion battery, installed by SM Solar & Electrical.",
+      "A 10 kW solar power system with a hybrid inverter and lithium-ion battery, installed by SM Engineering Limited.",
     result: "A 10 kW solar power system at a home in Kikuyu, Kiambu County.",
     image: siteImages.kikuyuCover,
     gallery: [
@@ -464,7 +464,7 @@ export const featuredProjects = [
       "A 5 kWp solar array with a 10 kW inverter and 10.24 kWh battery at a home in Ruaka.",
     requirement: "A residential solar installation in Ruaka, Kiambu County.",
     approach:
-      "A 5 kWp roof array with a 10 kW inverter and a 10.24 kWh battery, installed by SM Solar & Electrical.",
+      "A 5 kWp roof array with a 10 kW inverter and a 10.24 kWh battery, installed by SM Engineering Limited.",
     result:
       "A 5 kWp solar array with a 10 kW inverter and 10.24 kWh battery at a home in Ruaka.",
     image: siteImages.ruakaCover,
@@ -488,7 +488,7 @@ export const featuredProjects = [
       "A 24 kWp solar power system with 24 kW of inverters and a 40 kWh battery in Kitengela, Kajiado County.",
     requirement: "A solar installation in Kitengela, Kajiado County.",
     approach:
-      "A 24 kWp array with a 24 kW inverter and a 40 kWh battery, installed by SM Solar & Electrical.",
+      "A 24 kWp array with a 24 kW inverter and a 40 kWh battery, installed by SM Engineering Limited.",
     result:
       "A 24 kW solar power system with 40 kWh of battery storage in Kitengela, Kajiado County.",
     image: siteImages.kitengelaCover,
@@ -1424,29 +1424,29 @@ export const contactProjectTypes = [
 
 export const pageSeo = {
   home: {
-    title: "San Marina Engineering | SM Engineering | SM Solar Kenya",
+    title: "SM Engineering Limited | Solar & Electrical Kenya",
     description:
-      "San Marina Engineering Limited — also SM, SM Engineering, SM Solar, SM Solar & Electrical and San Marina Solar. Solar companies in Kenya. Call +254 717 411 822. 5kW and 10kW solar packages in Kisumu and Nairobi.",
+      "SM Engineering Limited is a solar company and electrical engineering contractor in Kenya. Call +254 717 411 822. 5kW and 10kW solar packages in Kisumu and Nairobi.",
   },
   about: {
-    title: "San Marina | SM Engineering | SM Solar & Electrical Kenya",
+    title: "About SM Engineering Limited | Solar & Electrical Kenya",
     description:
-      "San Marina Engineering Limited is SM Engineering and SM Solar & Electrical. Also searched as San Marina, SM, SM Solar and San Marina Solar. Kisumu-based solar company and engineering contractor. Call +254 717 411 822.",
+      "SM Engineering Limited is a Kisumu-based solar company and engineering contractor. Call +254 717 411 822.",
   },
   solutions: {
-    title: "Solar Solutions & Critical Power Kenya | SM Engineering",
+    title: "Solar Solutions & Critical Power Kenya | SM Engineering Limited",
     description:
-      "Solar solutions, battery storage, critical power, electrical infrastructure and solar water pumping from SM Engineering — solar and engineering contractors in Kenya.",
+      "Solar solutions, battery storage, critical power, electrical infrastructure and solar water pumping from SM Engineering Limited — solar and engineering contractors in Kenya.",
   },
   "solar-energy": {
-    title: "Solar Energy Solutions Kenya | SM Solar Company",
+    title: "Solar Energy Solutions Kenya | SM Engineering Limited",
     description:
-      "Residential, commercial, hybrid, grid-tied and off-grid solar systems from SM Solar & Electrical in Kisumu, Nairobi and across Kenya.",
+      "Residential, commercial, hybrid, grid-tied and off-grid solar systems from SM Engineering Limited in Kisumu, Nairobi and across Kenya.",
   },
   "battery-storage": {
-    title: "Battery Energy Storage Kenya | SM Solar & Electrical",
+    title: "Battery Energy Storage Kenya | SM Engineering Limited",
     description:
-      "Battery energy storage for solar, backup power, energy resilience and critical loads — specified and installed in Kenya by SM Solar & Electrical.",
+      "Battery energy storage for solar, backup power, energy resilience and critical loads — specified and installed in Kenya by SM Engineering Limited.",
   },
   "critical-power": {
     title: "Critical Power Solutions Kenya | UPS & Battery Backup",
@@ -1459,70 +1459,71 @@ export const pageSeo = {
       "Electrical design, installation, verification and commissioning for homes, commercial buildings and institutions — electrical contractor and engineering company in Kenya.",
   },
   "solar-water-pumping": {
-    title: "Solar Water Pumping Kenya | SM Solar & Electrical",
+    title: "Solar Water Pumping Kenya | SM Engineering Limited",
     description:
       "Solar-powered water pumping for domestic, agricultural, institutional and commercial applications across Kenya.",
   },
   services: {
-    title: "Engineering Solutions & Solar Services Kenya | SM Engineering",
+    title:
+      "Engineering Solutions & Solar Services Kenya | SM Engineering Limited",
     description:
-      "Solar engineering, electrical installation, safety and compliance, maintenance and consultancy from SM Engineering — San Marina Engineering Limited, Kenya.",
+      "Solar engineering, electrical installation, safety and compliance, maintenance and consultancy from SM Engineering Limited, Kenya.",
   },
   "solar-engineering": {
-    title: "Solar Engineering Kenya | SM Engineering",
+    title: "Solar Engineering Kenya | SM Engineering Limited",
     description:
-      "Solar engineering in Kenya: site assessment, PV sizing, solar system design, installation, testing and commissioning from SM Engineering.",
+      "Solar engineering in Kenya: site assessment, PV sizing, solar system design, installation, testing and commissioning from SM Engineering Limited.",
   },
   "electrical-engineering": {
-    title: "Electrical Engineering Kenya | SM Engineering",
+    title: "Electrical Engineering Kenya | SM Engineering Limited",
     description:
-      "Electrical engineering in Kenya: design, installation, power distribution, switchgear, testing and commissioning from SM Engineering.",
+      "Electrical engineering in Kenya: design, installation, power distribution, switchgear, testing and commissioning from SM Engineering Limited.",
   },
   "electrical-safety-compliance": {
-    title: "Electrical Safety & Compliance Kenya | SM Engineering",
+    title: "Electrical Safety & Compliance Kenya | SM Engineering Limited",
     description:
-      "Electrical safety and compliance in Kenya: inspection, testing, earthing, lightning protection and surge protection from SM Engineering.",
+      "Electrical safety and compliance in Kenya: inspection, testing, earthing, lightning protection and surge protection from SM Engineering Limited.",
   },
   maintenance: {
-    title: "Solar Operations & Maintenance Kenya | SM Engineering",
+    title: "Solar Operations & Maintenance Kenya | SM Engineering Limited",
     description:
-      "Operations and maintenance in Kenya for solar PV, batteries, inverters and electrical systems from SM Engineering.",
+      "Operations and maintenance in Kenya for solar PV, batteries, inverters and electrical systems from SM Engineering Limited.",
   },
   consultancy: {
-    title: "Engineering Consultancy Kenya | SM Engineering",
+    title: "Engineering Consultancy Kenya | SM Engineering Limited",
     description:
-      "Renewable-energy and electrical engineering consultancy in Kenya: feasibility, specifications, BOQs, tender documents and project supervision from SM Engineering.",
+      "Renewable-energy and electrical engineering consultancy in Kenya: feasibility, specifications, BOQs, tender documents and project supervision from SM Engineering Limited.",
   },
   projects: {
-    title: "Solar & Electrical Projects Kenya | SM Engineering",
+    title: "Solar & Electrical Projects Kenya | SM Engineering Limited",
     description:
-      "Solar, electrical, battery and critical-power projects by SM Engineering in Kisumu, Nairobi, Migori, Tatu City and across Kenya.",
+      "Solar, electrical, battery and critical-power projects by SM Engineering Limited in Kisumu, Nairobi, Migori, Tatu City and across Kenya.",
   },
   products: {
     title:
-      "Solar Equipment Kenya | Panels, Inverters & Batteries | SM Engineering",
+      "Solar Equipment Kenya | Panels, Inverters & Batteries | SM Engineering Limited",
     description:
-      "Solar equipment in Kenya from SM Engineering: Jinko, Trina, JA Solar, LONGi, Deye, Growatt, Dyness, Davis & Shirtliff and more — specified for engineered solar and power systems.",
+      "Solar equipment in Kenya from SM Engineering Limited: Jinko, Trina, JA Solar, LONGi, Deye, Growatt, Dyness, Davis & Shirtliff and more — specified for engineered solar and power systems.",
   },
   packages: {
-    title: "Our Shop | Solar Products Kenya | SM Engineering",
+    title: "Our Shop | Solar Products Kenya | SM Engineering Limited",
     description:
-      "Browse solar panels, inverters, batteries and electrical products available from SM Engineering in Kenya.",
+      "Browse solar panels, inverters, batteries and electrical products available from SM Engineering Limited in Kenya.",
   },
   insights: {
     title: "Solar & Electrical Engineering Insights Kenya",
     description:
-      "Practical guides on solar systems, battery storage, electrical safety and energy solutions from SM Solar & Electrical, Kenya.",
+      "Practical guides on solar systems, battery storage, electrical safety and energy solutions from SM Engineering Limited, Kenya.",
   },
   contact: {
-    title: "Contact SM Engineering | Solar & Electrical Kenya",
+    title: "Contact SM Engineering Limited | Solar & Electrical Kenya",
     description:
-      "Call, WhatsApp or email SM Engineering (SM Solar & Electrical) in Kisumu for solar, electrical engineering, critical power and energy consultancy across Nairobi and Kenya. +254 717 411 822.",
+      "Call, WhatsApp or email SM Engineering Limited in Kisumu for solar, electrical engineering, critical power and energy consultancy across Nairobi and Kenya. +254 717 411 822.",
   },
   "service-areas": {
     title: "Solar & Engineering Companies in Kenya | Where We Work",
     description:
-      "SM Solar & Electrical serves Kisumu, Nairobi, Mombasa, Nakuru, Eldoret and towns across Kenya with solar energy solutions, electrical contracting and engineering.",
+      "SM Engineering Limited serves Kisumu, Nairobi, Mombasa, Nakuru, Eldoret and towns across Kenya with solar energy solutions, electrical contracting and engineering.",
   },
 } as const;
 
@@ -1605,7 +1606,7 @@ export function getInsightBody(slug: string): string[] {
       "Start with your electricity bill and how you use power through the day — not with a panel count.",
       "A useful estimate considers monthly kWh, daytime vs evening loads, appliances you need during outages, and roof or ground space.",
       "Hybrid systems add battery sizing: how long must essential loads run, and which circuits are essential?",
-      "SM Solar & Electrical sizes systems from assessment, so the recommendation matches your home rather than a generic package.",
+      "SM Engineering Limited sizes systems from assessment, so the recommendation matches your home rather than a generic package.",
     ],
     "5-mistakes-buying-solar": [
       "Buying on panel count alone without understanding consumption.",

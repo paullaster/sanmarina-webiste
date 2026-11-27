@@ -22,7 +22,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function AboutPage() {
   return (
-    <SiteShell mainLabel="About SM Solar & Electrical">
+    <SiteShell mainLabel="About SM Engineering Limited">
       <JsonLd
         data={buildWebPageJsonLd({
           title: pageSeo.about.title,
@@ -36,7 +36,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
           <div>
             <p className="font-display text-accent text-xs font-semibold tracking-[0.18em] uppercase">
-              About SM Solar & Electrical
+              About SM Engineering Limited
             </p>
             <h1 className="font-display text-ink mt-3 text-[clamp(1.8rem,4.5vw,2.75rem)] font-bold tracking-tight text-balance">
               Engineering energy solutions with purpose
@@ -137,8 +137,9 @@ export default function AboutPage() {
             Our experience
           </h2>
           <p className="text-muted mt-3 max-w-2xl text-sm leading-relaxed">
-            SM Solar & Electrical benefits from the wider engineering experience
-            of San Marina Engineering Limited. Our capabilities cover:
+            SM Engineering Limited brings together engineering experience across
+            solar, electrical and critical-power projects. Our capabilities
+            cover:
           </p>
           <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {company.capabilitiesList.map((item) => (

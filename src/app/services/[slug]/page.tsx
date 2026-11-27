@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : undefined;
   const seo = pageSeo[slug as keyof typeof pageSeo];
   return buildPageMetadata({
-    title: seo?.title ?? `${service.title} in Kenya | SM Engineering`,
+    title: seo?.title ?? `${service.title} in Kenya | SM Engineering Limited`,
     description: seo?.description ?? service.intro,
     path: `/services/${slug}`,
     image,
@@ -41,7 +41,8 @@ export default async function ServiceDetailPage({ params }: Props) {
   if (!service) notFound();
   const image = "image" in service ? service.image : undefined;
   const seo = pageSeo[slug as keyof typeof pageSeo];
-  const title = seo?.title ?? `${service.title} in Kenya | SM Engineering`;
+  const title =
+    seo?.title ?? `${service.title} in Kenya | SM Engineering Limited`;
   const description = seo?.description ?? service.intro;
   const breadcrumbs = [
     { name: "Services", path: "/services" },

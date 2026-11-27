@@ -7,9 +7,9 @@ import { buildPageMetadata } from "@/lib/seo";
 const breadcrumbs = [{ name: "Our Shop", path: "/shop" }] as const;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Our Shop | Solar Products Kenya | SM Engineering",
+  title: "Our Shop | Solar Products Kenya | SM Engineering Limited",
   description:
-    "Browse solar panels, inverters, batteries and electrical products available from SM Engineering in Kenya.",
+    "Browse solar panels, inverters, batteries and electrical products available from SM Engineering Limited in Kenya.",
   path: "/shop",
 });
 

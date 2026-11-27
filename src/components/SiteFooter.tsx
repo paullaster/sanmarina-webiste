@@ -56,7 +56,7 @@ export function ContactSection() {
 
           <aside
             className="brand-card flex flex-col gap-5 p-6 sm:p-7"
-            aria-label="SM Solar & Electrical contact details"
+            aria-label="SM Engineering Limited contact details"
             itemScope
             itemType="https://schema.org/LocalBusiness"
           >

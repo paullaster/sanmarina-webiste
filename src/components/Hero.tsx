@@ -41,7 +41,7 @@ export function Hero() {
             {company.subheadline}
           </p>
           <p className="lg:text-muted mt-4 max-w-xl text-sm leading-relaxed text-pretty text-white/75">
-            At SM Solar & Electrical, we combine engineering expertise, quality
+            At SM Engineering Limited, we combine engineering expertise, quality
             equipment and professional installation to deliver reliable power
             solutions for homes, businesses and institutions. From solar PV and
             battery storage to electrical installations, critical power and

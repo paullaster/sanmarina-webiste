@@ -15,7 +15,7 @@ import { faqItems } from "@/lib/faq";
 export { faqItems };
 
 export const ogImageAlt =
-  "San Marina Engineering — SM Engineering, SM Solar & Electrical, solar company in Kenya";
+  "SM Engineering Limited — solar and electrical engineering company in Kenya";
 
 export function brandedSocialImages(alt = ogImageAlt) {
   return [
@@ -39,10 +39,10 @@ export function brandedSocialImages(alt = ogImageAlt) {
 }
 
 export const siteConfig = {
-  name: "San Marina Engineering Limited",
-  shortName: "SM Solar & Electrical",
-  brandLine: "SM Solar & Electrical",
-  legalName: "San Marina Engineering Limited",
+  name: "SM Engineering Limited",
+  shortName: "SM Engineering Limited",
+  brandLine: "SM Engineering Limited",
+  legalName: "SM Engineering Limited",
   url: "https://www.sanmarina.engineering",
   locale: "en_KE",
   language: "en",
@@ -54,9 +54,9 @@ export const siteConfig = {
   whatsapp: "254717411822",
   tagline: "Engineered Power. Reliable Results.",
   description:
-    "San Marina Engineering Limited — SM, SM Engineering, SM Solar and San Marina Solar. Solar company and engineering contractor in Kenya: solar energy solutions, electrical engineering, critical power and power systems.",
+    "SM Engineering Limited is a solar company and electrical engineering contractor in Kenya: solar energy solutions, electrical engineering, critical power and power systems.",
   longDescription:
-    "San Marina Engineering Limited (San Marina, SM, SM Engineering, SM Solar, SM Solar & Electrical, San Marina Solar) is a Kisumu-based solar company and engineering contractor. We design, deliver and support solar PV, solar technology, solar solutions, battery energy storage, critical power, UPS, building electrical systems, electrical safety and compliance, solar water pumping, engineering consultancy and operations and maintenance for homes, businesses and institutions in Nairobi, Kisumu and towns across Kenya.",
+    "SM Engineering Limited is a Kisumu-based solar company and engineering contractor. We design, deliver and support solar PV, solar technology, solar solutions, battery energy storage, critical power, UPS, building electrical systems, electrical safety and compliance, solar water pumping, engineering consultancy and operations and maintenance for homes, businesses and institutions in Nairobi, Kisumu and towns across Kenya.",
   foundingLocation: "Kisumu, Kenya",
   address: {
     streetAddress:
@@ -366,14 +366,14 @@ function organizationNode() {
       "HomeAndConstructionBusiness",
     ],
     "@id": `${url}/#organization`,
-    name: "San Marina Engineering Limited",
+    name: "SM Engineering Limited",
     legalName: siteConfig.legalName,
     alternateName: [
       ...new Set(["SM", "San Marina", ...brandAliases, name, shortName]),
     ],
     brand: {
       "@type": "Brand",
-      name: "SM Engineering",
+      name: "SM Engineering Limited",
       alternateName: [
         ...new Set(["SM", "SM Solar", "San Marina", ...brandAliases]),
       ],
@@ -453,14 +453,7 @@ function organizationNode() {
     department: [
       {
         "@type": "Organization",
-        name: "SM Engineering",
-        alternateName: ["SM", "SM Engineering Limited"],
-        url,
-      },
-      {
-        "@type": "Organization",
-        name: "SM Solar & Electrical",
-        alternateName: ["SM Solar", "SM Solar Ltd", "San Marina Solar"],
+        name: "SM Engineering Limited",
         url,
       },
     ],
@@ -473,7 +466,7 @@ function websiteNode() {
     "@type": "WebSite",
     "@id": `${url}/#website`,
     url,
-    name: "San Marina Engineering",
+    name: "SM Engineering Limited",
     alternateName: [
       ...new Set([
         "SM",
@@ -495,7 +488,7 @@ function websiteNode() {
       },
       {
         "@type": "CommunicateAction",
-        name: "Call SM Engineering",
+        name: "Call SM Engineering Limited",
         target: `tel:${siteConfig.phone}`,
       },
     ],
@@ -627,7 +620,7 @@ export function buildHomeJsonLd() {
         "@type": "WebPage",
         "@id": `${url}/#webpage`,
         url,
-        name: "San Marina Engineering | SM Engineering | SM Solar Kenya",
+        name: "SM Engineering Limited",
         isPartOf: { "@id": `${url}/#website` },
         about: { "@id": `${url}/#organization` },
         description: longDescription,
@@ -677,7 +670,7 @@ export function buildHomeJsonLd() {
         serviceType: services.map((service) => service.name),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "SM Solar & Electrical solutions",
+          name: "SM Engineering Limited solutions",
           itemListElement: services.map((service, index) => ({
             "@type": "OfferCatalog",
             name: service.name,
@@ -716,7 +709,7 @@ export function buildHomeJsonLd() {
       {
         "@type": "ItemList",
         "@id": `${url}/#projects-list`,
-        name: "Featured SM Solar & Electrical projects",
+        name: "Featured SM Engineering Limited projects",
         itemListOrder: "https://schema.org/ItemListOrderAscending",
         numberOfItems: featuredProjects.length,
         itemListElement: featuredProjects.map((project, index) => ({
@@ -731,26 +724,26 @@ export function buildHomeJsonLd() {
       {
         "@type": "ItemList",
         "@id": `${url}/#brands-list`,
-        name: "Solar equipment brands specified by SM Solar & Electrical",
+        name: "Solar equipment brands specified by SM Engineering Limited",
         itemListOrder: "https://schema.org/ItemListOrderAscending",
         numberOfItems: technologyPartners.length,
         itemListElement: technologyPartners.map((partner, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: partner.fullName,
-          description: `${partner.fullName} ${partner.category} specified and installed by SM Solar & Electrical in Kenya`,
+          description: `${partner.fullName} ${partner.category} specified and installed by SM Engineering Limited in Kenya`,
         })),
       },
       {
         "@type": "ItemList",
         "@id": `${url}/#sitelinks`,
-        name: "SM Engineering site navigation",
+        name: "SM Engineering Limited site navigation",
         itemListElement: [
           { name: "Solar solutions", url: `${url}/solutions` },
           { name: "Engineering services", url: `${url}/services` },
           { name: "Our Shop", url: `${url}/shop` },
           { name: "Projects", url: `${url}/projects` },
-          { name: "Contact SM Engineering", url: `${url}/contact` },
+          { name: "Contact SM Engineering Limited", url: `${url}/contact` },
         ].map((item, index) => ({
           "@type": "SiteNavigationElement",
           position: index + 1,
@@ -773,7 +766,7 @@ export function buildHomeJsonLd() {
       {
         "@type": "ImageGallery",
         "@id": `${url}/#gallery`,
-        name: "SM Solar & Electrical project photography",
+        name: "SM Engineering Limited project photography",
         about: { "@id": `${url}/#organization` },
         image: Object.values(siteImages).map((image) => ({
           "@type": "ImageObject",

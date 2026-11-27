@@ -53,7 +53,7 @@ export default function ServiceAreasPage() {
               Planning a project in your town?
             </h2>
             <p className="mt-3 max-w-2xl text-sm text-white/90">
-              Tell us the site. SM Solar & Electrical will advise whether a
+              Tell us the site. SM Engineering Limited will advise whether a
               visit, remote assessment or local delivery plan is the right next
               step.
             </p>

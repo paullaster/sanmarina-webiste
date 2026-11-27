@@ -1,7 +1,7 @@
-# SM Solar & Electrical (San Marina Engineering Limited)
+# SM Engineering Limited
 # https://www.sanmarina.engineering
 
-> San Marina Engineering Limited (San Marina, SM, SM Engineering, SM Solar, SM Solar & Electrical, San Marina Solar) is based in Kisumu, Kenya. We design, deliver and support solar PV, solar technology, solar solutions, battery energy storage, critical power, UPS, electrical infrastructure, electrical safety and compliance, solar water pumping, engineering consultancy and operations and maintenance for homes, businesses and institutions in Nairobi, Kisumu and towns across Kenya.
+> SM Engineering Limited is based in Kisumu, Kenya. We design, deliver and support solar PV, solar technology, solar solutions, battery energy storage, critical power, UPS, electrical infrastructure, electrical safety and compliance, solar water pumping, engineering consultancy and operations and maintenance for homes, businesses and institutions in Nairobi, Kisumu and towns across Kenya.
 
 ## Also known as
 San Marina, San Marina Engineering, San Marina Engineering Limited, San Marina Solar, SM, SM Engineering, SM Solar, SM Solar Ltd, SM Solar Engineering, SM Solar & Electrical.
@@ -36,8 +36,7 @@ San Marina, San Marina Engineering, San Marina Engineering Limited, San Marina S
 - Solar packages: https://www.sanmarina.engineering/solar-packages
 
 ## Brand
-- Public brand: SM Solar & Electrical
-- Legal entity: San Marina Engineering Limited
+- Company name: SM Engineering Limited
 - Also searched as: San Marina, SM, SM Engineering, SM Solar, SM Solar Ltd, SM Solar Engineering, San Marina Solar
 - Tagline: Engineered Power. Reliable Results.
 - Proof line: Solar Energy | Critical Power | Electrical Engineering

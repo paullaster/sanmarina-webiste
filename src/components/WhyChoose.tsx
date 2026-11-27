@@ -67,7 +67,7 @@ export function WhyChoose() {
             id="why-us-heading"
             className="font-display text-ink text-[clamp(1.5rem,3.2vw,2rem)] font-bold tracking-tight text-balance"
           >
-            Why SM Solar & Electrical?
+            Why SM Engineering Limited?
           </h2>
           <p id="why-us-intro" className="text-muted mt-3 text-pretty">
             An engineering company that designs and delivers reliable power
@@ -79,7 +79,7 @@ export function WhyChoose() {
         <ul
           className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
           role="list"
-          aria-label="Reasons to choose SM Solar & Electrical"
+          aria-label="Reasons to choose SM Engineering Limited"
         >
           {whyChooseUs.map((item) => (
             <li key={item.title}>

@@ -5,9 +5,9 @@ import { SiteShell } from "@/components/SiteShell";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Product details | Our Shop | SM Engineering",
+  title: "Product details | Our Shop | SM Engineering Limited",
   description:
-    "View product information, specifications, availability and pricing from SM Engineering's shop in Kenya.",
+    "View product information, specifications, availability and pricing from SM Engineering Limited's shop in Kenya.",
   path: "/shop/product",
 });
 

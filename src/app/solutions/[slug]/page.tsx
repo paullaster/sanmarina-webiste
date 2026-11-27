@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const seo = seoBySlug[slug];
   if (!solution) return {};
   return buildPageMetadata({
-    title: seo?.title ?? `${solution.title} | SM Solar & Electrical`,
+    title: seo?.title ?? `${solution.title} | SM Engineering Limited`,
     description: seo?.description ?? solution.intro,
     path: `/solutions/${slug}`,
     image: { url: solution.image.src, alt: solution.image.alt },
@@ -44,7 +44,7 @@ export default async function SolutionPage({ params }: Props) {
   const solution = getSolutionBySlug(slug);
   if (!solution) notFound();
   const seo = seoBySlug[slug];
-  const title = seo?.title ?? `${solution.title} | SM Solar & Electrical`;
+  const title = seo?.title ?? `${solution.title} | SM Engineering Limited`;
   const description = seo?.description ?? solution.intro;
   const breadcrumbs = [
     { name: "Solutions", path: "/solutions" },

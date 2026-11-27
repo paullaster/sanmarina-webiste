@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProjectBySlug(slug);
   if (!project) return {};
   return buildPageMetadata({
-    title: `${project.title} | San Marina Projects`,
+    title: `${project.title} | SM Engineering Limited Projects`,
     description: project.summary,
     path: `/projects/${project.id}`,
     image: { url: project.image.src, alt: project.image.alt },
@@ -39,7 +39,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     <SiteShell mainLabel={`${project.title} project case study`}>
       <JsonLd
         data={buildWebPageJsonLd({
-          title: `${project.title} | San Marina Projects`,
+          title: `${project.title} | SM Engineering Limited Projects`,
           description: project.summary,
           path: `/projects/${project.id}`,
           breadcrumbs,
@@ -132,7 +132,7 @@ export default async function ProjectDetailPage({ params }: Props) {
                 </div>
                 <div>
                   <dt className="font-display text-ink text-xs tracking-wider uppercase">
-                    San Marina role
+                    SM Engineering Limited role
                   </dt>
                   <dd className="mt-1">{project.role}</dd>
                 </div>
