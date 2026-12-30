@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { pageSeo } from "@/lib/content";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHeader } from "@/components/PageHeader";
 import { ProjectsBrowser } from "@/components/ProjectsBrowser";
 import { SiteShell } from "@/components/SiteShell";
+import { pageSeo } from "@/lib/content";
 import { buildPageMetadata, buildWebPageJsonLd } from "@/lib/seo";
 
 const breadcrumbs = [{ name: "Projects", path: "/projects" }] as const;
@@ -25,27 +26,13 @@ export default function ProjectsPage() {
           breadcrumbs,
         })}
       />
-      <Breadcrumbs items={breadcrumbs} />
+      <PageHeader title="Our work" />
       <section className="safe-px section-y">
         <div className="mx-auto max-w-6xl">
-          <header className="max-w-2xl">
-            <p className="font-display text-accent text-xs font-semibold tracking-[0.18em] uppercase">
-              Projects
-            </p>
-            <h1 className="font-display text-ink mt-3 text-[clamp(1.8rem,4.5vw,2.75rem)] font-bold tracking-tight text-balance">
-              Engineering you can see.
-            </h1>
-            <p className="text-muted mt-3 text-pretty">
-              Our projects bring together engineering design, quality equipment,
-              professional installation and practical field experience — from
-              residential solar to commercial energy and electrical
-              infrastructure.
-            </p>
-          </header>
-
           <ProjectsBrowser />
         </div>
       </section>
+      <CtaBand title="Want the same?" line="Tell us about your site." />
     </SiteShell>
   );
 }

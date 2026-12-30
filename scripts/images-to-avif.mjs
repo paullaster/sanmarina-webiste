@@ -8,7 +8,6 @@ import sharp from "sharp";
 const SOURCE = "/home/paullaster/Documents/projects/bigbro/project images";
 const WA = (n) =>
   `WhatsApp Image 2026-10-30 at 14.07.42${n === 0 ? "" : `(${n})`}.jpeg`;
-const NEW = (t) => `WhatsApp Image 2026-11-05 at ${t}.jpeg`;
 
 // [original, output under public/images, longest edge in pixels]
 const photos = [
@@ -17,9 +16,7 @@ const photos = [
   [path.join(SOURCE, WA(7)), "projects/kikuyu/team.avif", 1600],
   [path.join(SOURCE, WA(8)), "projects/kikuyu/wiring.avif", 1600],
   [path.join(SOURCE, WA(9)), "projects/kikuyu/inverter.avif", 1600],
-  [path.join(SOURCE, NEW("14.03.05")), "projects/kikuyu/summary.avif", 1600],
   // Ruaka: 5 kWp array, 10 kW inverter, 10.24 kWh battery
-  [path.join(SOURCE, NEW("10.40.24")), "projects/ruaka/summary.avif", 1600],
   [path.join(SOURCE, WA(14)), "projects/ruaka/array.avif", 1600],
   [path.join(SOURCE, WA(15)), "projects/ruaka/inverter.avif", 1600],
   // Kitengela, Kajiado County: 24 kWp array, 24 kW inverter, 40 kWh battery

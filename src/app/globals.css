@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f5f7f4;
+  --bg: #f7f8f5;
   --bg-elevated: #ffffff;
   --bg-muted: #e7eee8;
   --text: #14241a;
@@ -13,7 +13,6 @@
   --border-strong: #a8b8ac;
   --page-inline: clamp(1rem, 4vw, 2.5rem);
   --header-shadow: 0 1px 0 rgba(26, 35, 48, 0.06);
-  --card-shadow: 0 10px 28px rgba(15, 40, 36, 0.08);
   --radius-card: 0.75rem;
 }
 
@@ -82,19 +81,36 @@
   }
 
   .section-y {
-    padding-block: clamp(3rem, 7vw, 5.5rem);
+    padding-block: clamp(4rem, 9vw, 7.5rem);
   }
 
-  .hairline {
-    border-color: var(--border);
+  .h-display {
+    font-family: var(--font-sora), sans-serif;
+    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .h-section {
+    font-family: var(--font-sora), sans-serif;
+    font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .lede {
+    max-width: 40rem;
+    color: var(--text-muted);
+    font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+    text-wrap: pretty;
   }
 
   .animate-fade {
     animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .animate-fade-delay {
-    animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
   }
 
   .brand-card {
@@ -102,47 +118,6 @@
     border-radius: var(--radius-card);
     background: var(--bg-elevated);
     overflow: hidden;
-    transition:
-      border-color 0.25s ease,
-      box-shadow 0.25s ease,
-      transform 0.25s ease;
-  }
-
-  .brand-card:hover {
-    border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-    box-shadow: var(--card-shadow);
-  }
-
-  .brand-card-media {
-    position: relative;
-    overflow: hidden;
-    background: var(--bg-muted);
-  }
-
-  .brand-card-media img {
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .group:hover .brand-card-media img {
-    transform: scale(1.05);
-  }
-
-  .brand-card-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    color: var(--accent);
-    font-family: var(--font-sora), sans-serif;
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
-  .brand-card-cta span[data-arrow] {
-    transition: transform 0.2s ease;
-  }
-
-  .group:hover .brand-card-cta span[data-arrow] {
-    transform: translateX(3px);
   }
 }
 
@@ -158,100 +133,13 @@
   }
 }
 
-.partner-marquee {
-  overflow: hidden;
-  width: 100%;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 6%,
-    #000 94%,
-    transparent
-  );
-}
-
-.partner-marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: partner-marquee 50s linear infinite;
-}
-
-.partner-marquee:hover .partner-marquee-track,
-.partner-marquee:focus-within .partner-marquee-track {
-  animation-play-state: paused;
-}
-
-.partner-marquee-group {
-  display: flex;
-  flex-shrink: 0;
-  align-items: stretch;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  padding-inline-end: 0.75rem;
-  gap: 0.75rem;
-}
-
-.partner-marquee-logo {
-  flex: 0 0 auto;
-  width: 10.5rem;
-}
-
-.partner-marquee img,
-.partner-logo-grid img {
-  max-width: none;
-  width: auto;
-  height: 2.25rem;
-}
-
-.partner-logo-grid {
-  display: none;
-}
-
-@keyframes partner-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-fade,
-  .animate-fade-delay {
+  .animate-fade {
     animation: none !important;
-  }
-
-  .partner-marquee {
-    display: none;
-  }
-
-  .partner-logo-grid {
-    display: grid;
-  }
-
-  .brand-card,
-  .brand-card-media img,
-  .brand-card-cta span[data-arrow] {
-    transition: none !important;
-  }
-
-  .group:hover .brand-card-media img,
-  .group:hover .brand-card-cta span[data-arrow] {
-    transform: none !important;
-  }
-}
-
-@media (orientation: landscape) and (max-height: 480px) {
-  #top {
-    min-height: auto;
   }
 }
 

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { pageSeo, servicePages, serviceSlugs } from "@/lib/content";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { JsonLd } from "@/components/JsonLd";
-import { SiteShell } from "@/components/SiteShell";
+import Image from "next/image";
 import { Button } from "@/components/Button";
-import { buildPageMetadata, buildWebPageJsonLd, siteConfig } from "@/lib/seo";
-import Link from "next/link";
+import { CtaBand } from "@/components/CtaBand";
+import { JsonLd } from "@/components/JsonLd";
+import { PageHeader } from "@/components/PageHeader";
+import { SiteShell } from "@/components/SiteShell";
+import { pageSeo, services } from "@/lib/content";
+import {
+  buildPageMetadata,
+  buildServiceJsonLd,
+  buildWebPageJsonLd,
+} from "@/lib/seo";
 
 const breadcrumbs = [{ name: "Services", path: "/services" }] as const;
 
@@ -15,135 +20,73 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/services",
 });
 
-export default function ServicesHubPage() {
+export default function ServicesPage() {
   return (
-    <SiteShell mainLabel="Engineering services">
+    <SiteShell mainLabel="Services">
       <JsonLd
         data={buildWebPageJsonLd({
           title: pageSeo.services.title,
           description: pageSeo.services.description,
           path: "/services",
           breadcrumbs,
+          extra: services.map((service) =>
+            buildServiceJsonLd({
+              name: service.title,
+              description: `${service.promise} ${service.points.join(", ")}.`,
+              path: `/services#${service.id}`,
+            }),
+          ),
         })}
       />
-      <Breadcrumbs items={breadcrumbs} />
-      <section className="safe-px section-y">
-        <div className="mx-auto max-w-6xl">
-          <header className="max-w-3xl">
-            <p className="font-display text-accent text-xs font-semibold tracking-[0.18em] uppercase">
-              Services
-            </p>
-            <h1 className="font-display text-ink mt-3 text-[clamp(1.8rem,4.5vw,2.75rem)] font-bold tracking-tight text-balance">
-              Our services
-            </h1>
-            <p className="text-muted mt-4 text-pretty">
-              From assessment to commissioning and long-term support. We provide
-              engineering services across the energy and electrical lifecycle.
-            </p>
-          </header>
+      <PageHeader title="Services" line="Three things, done properly." />
 
-          <ul className="mt-10 grid gap-5 lg:grid-cols-2" role="list">
-            {serviceSlugs.map((slug) => {
-              const service = servicePages[slug];
-              return (
-                <li key={slug}>
-                  <article className="brand-card flex h-full flex-col p-6 sm:p-8">
-                    <h2 className="font-display text-ink text-xl font-bold">
-                      {service.title}
-                    </h2>
-                    <p className="text-muted mt-2 text-sm leading-relaxed">
-                      {service.intro}
-                    </p>
-                    <ul className="mt-5 flex-1 space-y-2" role="list">
-                      {service.items.slice(0, 6).map((item) => (
-                        <li
-                          key={item}
-                          className="text-ink flex gap-2 text-sm leading-snug"
-                        >
-                          <span aria-hidden="true" className="text-accent">
-                            ✓
-                          </span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <Link
-                      href={`/services/${slug}`}
-                      className="text-accent mt-5 inline-flex text-sm font-semibold underline-offset-4 hover:underline"
-                    >
-                      View full service scope
-                    </Link>
-                  </article>
-                </li>
-              );
-            })}
-            <li>
-              <article className="brand-card flex h-full flex-col p-6 sm:p-8">
-                <h2 className="font-display text-ink text-xl font-bold">
-                  Critical Power
-                </h2>
-                <p className="text-muted mt-2 text-sm leading-relaxed">
-                  Battery Energy Storage Systems, UPS, standby generators,
-                  transfer systems, voltage stabilisation and power-quality
-                  solutions for operational continuity.
-                </p>
-                <ul className="mt-5 flex-1 space-y-2" role="list">
-                  {[
-                    "Battery Energy Storage Systems",
-                    "UPS systems",
-                    "Standby generators",
-                    "Automatic transfer systems",
-                    "Voltage stabilisation",
-                    "Power factor correction",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="text-ink flex gap-2 text-sm leading-snug"
-                    >
-                      <span aria-hidden="true" className="text-accent">
-                        ✓
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/solutions/critical-power"
-                  className="text-accent mt-5 inline-flex text-sm font-semibold underline-offset-4 hover:underline"
-                >
-                  Explore critical power solutions
-                </Link>
-              </article>
-            </li>
-          </ul>
-
-          <div className="bg-accent mt-12 rounded-2xl px-6 py-8 text-white sm:px-10">
-            <h2 className="font-display text-xl font-bold">
-              Have a technical challenge?
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm text-white/90">
-              If you are not sure which service you need, tell us about the
-              project. Our engineers can help define the requirement and
-              recommend the appropriate next step.
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Button
-                href="/contact"
-                className="!text-accent !bg-white hover:!bg-teal-50"
+      {services.map((service) => (
+        <section
+          key={service.id}
+          id={service.id}
+          aria-labelledby={`${service.id}-heading`}
+          className="safe-px section-y border-border group scroll-mt-20 border-b even:bg-white"
+        >
+          <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="bg-bg-muted relative aspect-[4/3] overflow-hidden rounded-lg lg:group-even:order-2">
+              <Image
+                src={service.image.src}
+                alt={service.image.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className={`object-cover ${service.id === "care" ? "object-top" : ""}`}
+              />
+            </div>
+            <div>
+              <h2 id={`${service.id}-heading`} className="h-section text-ink">
+                {service.title}
+              </h2>
+              <p className="lede mt-3">{service.promise}</p>
+              <ul
+                className="divide-border border-border mt-6 divide-y border-y"
+                role="list"
               >
-                Talk to an engineer
-              </Button>
+                {service.points.map((point) => (
+                  <li key={point} className="text-ink py-3">
+                    {point}
+                  </li>
+                ))}
+              </ul>
               <Button
-                href={`https://wa.me/${siteConfig.whatsapp}`}
-                variant="secondary"
-                className="!border-white/35 !bg-white/10 !text-white hover:!border-white/60 hover:!bg-white/15"
+                href={`/contact?service=${service.id}`}
+                className="mt-8 w-full sm:w-auto"
               >
-                WhatsApp an engineer
+                Get a quote
               </Button>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ))}
+
+      <CtaBand
+        title="Not sure what you need?"
+        line="Tell us the problem. We'll tell you the fix."
+      />
     </SiteShell>
   );
 }

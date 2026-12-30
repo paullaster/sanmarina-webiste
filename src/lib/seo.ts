@@ -5,14 +5,12 @@ import {
   featuredProjects,
   kenyanServiceTowns,
   partnerBrandNames,
+  services,
   siteImages,
   socialLinks,
   technologyPartners,
   topicKeywords,
 } from "@/lib/content";
-import { faqItems } from "@/lib/faq";
-
-export { faqItems };
 
 export const ogImageAlt =
   "SM Engineering Limited — solar and electrical engineering company in Kenya";
@@ -193,57 +191,12 @@ export const siteConfig = {
     ...kenyanServiceTowns.map((town) => `solar solutions in ${town}`),
     ...kenyanServiceTowns.map((town) => `electrical contractor in ${town}`),
   ],
-  services: [
-    {
-      id: "solar-energy",
-      name: "Solar Energy Solutions",
-      description:
-        "Residential, commercial and institutional solar PV and hybrid systems — including grid-tied, off-grid and solar water pumping.",
-      url: "/solutions/solar-energy",
-    },
-    {
-      id: "battery-storage",
-      name: "Battery Energy Storage",
-      description:
-        "Battery solutions for solar storage, backup power, load shifting and critical loads.",
-      url: "/solutions/battery-storage",
-    },
-    {
-      id: "critical-power",
-      name: "Critical Power",
-      description:
-        "UPS, battery energy storage, standby generators and voltage-management solutions for operational continuity.",
-      url: "/solutions/critical-power",
-    },
-    {
-      id: "electrical-infrastructure",
-      name: "Electrical Infrastructure",
-      description:
-        "Electrical design, installation, distribution, verification and commissioning for buildings and facilities.",
-      url: "/solutions/electrical-infrastructure",
-    },
-    {
-      id: "electrical-safety",
-      name: "Electrical Safety & Compliance",
-      description:
-        "Testing, inspection, earthing, surge and lightning protection, and compliance support.",
-      url: "/services/electrical-safety-compliance",
-    },
-    {
-      id: "maintenance",
-      name: "Operations & Maintenance",
-      description:
-        "Preventive and corrective maintenance for solar, batteries and electrical systems.",
-      url: "/services/maintenance",
-    },
-    {
-      id: "consultancy",
-      name: "Engineering & Consultancy",
-      description:
-        "Renewable-energy feasibility, electrical engineering consultancy, specifications, BOQs and project supervision.",
-      url: "/services/consultancy",
-    },
-  ],
+  services: services.map((service) => ({
+    id: service.id,
+    name: service.title,
+    description: `${service.promise} ${service.points.join(", ")}.`,
+    url: `/services#${service.id}`,
+  })),
 } as const;
 
 export type BreadcrumbItem = {
@@ -580,27 +533,6 @@ export function buildServiceJsonLd({
   };
 }
 
-export function buildArticleJsonLd({
-  title,
-  description,
-  path,
-}: {
-  title: string;
-  description: string;
-  path: string;
-}) {
-  return {
-    "@type": "Article",
-    headline: title,
-    description,
-    url: absoluteUrl(path),
-    inLanguage: "en-KE",
-    author: { "@id": `${siteConfig.url}/#organization` },
-    publisher: { "@id": `${siteConfig.url}/#organization` },
-    mainEntityOfPage: absoluteUrl(path),
-  };
-}
-
 export function buildSiteJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -633,10 +565,9 @@ export function buildHomeJsonLd() {
           caption: ogImageAlt,
         },
         significantLink: [
-          `${url}/solutions`,
           `${url}/services`,
+          `${url}/faqs`,
           `${url}/projects`,
-          `${url}/products`,
           `${url}/service-areas`,
           `${url}/shop`,
           `${url}/contact`,
@@ -645,13 +576,8 @@ export function buildHomeJsonLd() {
           "@type": "SpeakableSpecification",
           cssSelector: [
             "#hero-heading",
-            "#solutions-heading",
-            "#approach-heading",
-            "#technology-heading",
+            "#services-heading",
             "#projects-heading",
-            "#why-us-heading",
-            "#safety-highlight-heading",
-            "#contact-heading",
           ],
         },
       },
@@ -739,8 +665,8 @@ export function buildHomeJsonLd() {
         "@id": `${url}/#sitelinks`,
         name: "SM Engineering Limited site navigation",
         itemListElement: [
-          { name: "Solar solutions", url: `${url}/solutions` },
-          { name: "Engineering services", url: `${url}/services` },
+          { name: "Services", url: `${url}/services` },
+          { name: "FAQs", url: `${url}/faqs` },
           { name: "Our Shop", url: `${url}/shop` },
           { name: "Projects", url: `${url}/projects` },
           { name: "Contact SM Engineering Limited", url: `${url}/contact` },
@@ -749,18 +675,6 @@ export function buildHomeJsonLd() {
           position: index + 1,
           name: item.name,
           url: item.url,
-        })),
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${url}/#faq`,
-        mainEntity: faqItems.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
         })),
       },
       {
@@ -776,15 +690,5 @@ export function buildHomeJsonLd() {
         })),
       },
     ],
-  };
-}
-
-/** @deprecated Prefer buildSiteJsonLd + page graphs. Kept for compatibility. */
-export function buildJsonLd() {
-  const site = buildSiteJsonLd();
-  const home = buildHomeJsonLd();
-  return {
-    "@context": "https://schema.org",
-    "@graph": [...site["@graph"], ...home["@graph"]],
   };
 }

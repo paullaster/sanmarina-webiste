@@ -1,13 +1,38 @@
 {
   "redirects": [
-    {
-      "source": "/solar-packages",
-      "destination": "/shop",
-      "permanent": true
-    },
+    { "source": "/solar-packages", "destination": "/shop", "permanent": true },
     {
       "source": "/solar-packages/:slug",
       "destination": "/shop",
+      "permanent": true
+    },
+    { "source": "/products", "destination": "/shop", "permanent": true },
+    { "source": "/insights", "destination": "/faqs", "permanent": true },
+    { "source": "/insights/:slug", "destination": "/faqs", "permanent": true },
+    { "source": "/solutions", "destination": "/services", "permanent": true },
+    {
+      "source": "/solutions/electrical-infrastructure",
+      "destination": "/services#electrical",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/:slug",
+      "destination": "/services#solar",
+      "permanent": true
+    },
+    {
+      "source": "/services/solar-engineering",
+      "destination": "/services#solar",
+      "permanent": true
+    },
+    {
+      "source": "/services/electrical-engineering",
+      "destination": "/services#electrical",
+      "permanent": true
+    },
+    {
+      "source": "/services/:slug",
+      "destination": "/services#care",
       "permanent": true
     }
   ]

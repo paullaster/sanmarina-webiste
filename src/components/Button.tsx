@@ -5,21 +5,20 @@ import type {
 } from "react";
 
 const base =
-  "inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-2.5 font-display text-sm font-semibold tracking-wide transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex min-h-12 items-center justify-center rounded-md px-6 py-3 font-display text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants = {
-  primary:
-    "bg-accent text-white hover:bg-accent-deep shadow-[0_8px_20px_rgba(26,82,48,0.25)] hover:shadow-[0_10px_24px_rgba(26,82,48,0.32)]",
+  primary: "bg-accent text-white hover:bg-accent-deep",
   secondary:
-    "border border-border-strong bg-bg-elevated text-ink hover:border-accent hover:text-accent",
-  ghost: "text-accent hover:bg-bg-muted",
+    "border border-border-strong text-ink hover:border-accent hover:text-accent",
+  sun: "bg-sun text-accent-deep hover:bg-[#ffb13b] focus-visible:outline-white",
+  inverse:
+    "border border-white/40 text-white hover:border-white hover:bg-white/10 focus-visible:outline-white",
 } as const;
-
-type Variant = keyof typeof variants;
 
 type Shared = {
   children: ReactNode;
-  variant?: Variant;
+  variant?: keyof typeof variants;
   className?: string;
 };
 

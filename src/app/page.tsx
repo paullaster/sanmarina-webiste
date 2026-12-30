@@ -1,82 +1,178 @@
 import type { Metadata } from "next";
-import {
-  Approach,
-  CapabilitiesOverview,
-  TechnologyTrust,
-  TrustCredentials,
-} from "@/components/Capabilities";
-import { FeaturedProjects } from "@/components/FeaturedProjects";
-import { FaqSection } from "@/components/FaqSection";
+import Image from "next/image";
+import Link from "next/link";
+import { CtaBand } from "@/components/CtaBand";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
+import { ProjectCard } from "@/components/ProjectCard";
 import { SiteShell } from "@/components/SiteShell";
-import { Industries, SafetySection, WhyChoose } from "@/components/WhyChoose";
-import { Button } from "@/components/Button";
-import { pageSeo } from "@/lib/content";
-import { buildHomeJsonLd, buildPageMetadata, siteConfig } from "@/lib/seo";
+import {
+  featuredProjects,
+  pageSeo,
+  proofPoints,
+  services,
+  steps,
+  technologyPartners,
+} from "@/lib/content";
+import { buildHomeJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  ...buildPageMetadata({
-    title: pageSeo.home.title,
-    description: pageSeo.home.description,
-    path: "/",
-  }),
-  title: {
-    absolute: pageSeo.home.title,
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: pageSeo.home.title,
+  description: pageSeo.home.description,
+  path: "/",
+});
+
+const homeProjectIds: readonly string[] = [
+  "kitengela-project",
+  "western-fresh-industries",
+  "kikuyu-project",
+];
+const brandIds: readonly string[] = [
+  "jinko",
+  "longi",
+  "deye",
+  "solis",
+  "huawei",
+  "dyness",
+];
+
+const moreLink =
+  "text-accent font-display inline-flex min-h-11 items-center text-sm font-semibold underline-offset-4 hover:underline";
 
 export default function Home() {
+  const projects = featuredProjects.filter((project) =>
+    homeProjectIds.includes(project.id),
+  );
+  const brands = technologyPartners.filter((brand) =>
+    brandIds.includes(brand.id),
+  );
+
   return (
     <SiteShell>
       <JsonLd data={buildHomeJsonLd()} />
       <Hero />
-      <Approach />
-      <CapabilitiesOverview />
-      <FeaturedProjects />
-      <WhyChoose />
-      <TechnologyTrust />
-      <SafetySection />
-      <TrustCredentials />
-      <Industries />
-      <FaqSection />
 
       <section
-        className="safe-px section-y border-border border-t"
-        aria-labelledby="home-cta-heading"
+        aria-label="Proof"
+        className="safe-px border-border border-b bg-white"
       >
-        <div className="bg-accent mx-auto max-w-6xl rounded-2xl px-6 py-10 text-white sm:px-10 sm:py-12">
-          <h2
-            id="home-cta-heading"
-            className="font-display text-[clamp(1.45rem,3.2vw,1.95rem)] font-bold tracking-tight text-balance"
-          >
-            Ready to build a better power system?
+        <dl className="divide-border mx-auto grid max-w-6xl divide-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          {proofPoints.map((point) => (
+            <div
+              key={point.value}
+              className="flex flex-col-reverse py-7 sm:px-8 sm:first:pl-0"
+            >
+              <dt className="text-muted text-sm">{point.label}</dt>
+              <dd className="font-display text-accent text-3xl font-bold tracking-tight">
+                {point.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="safe-px section-y" aria-labelledby="services-heading">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="services-heading" className="h-section text-ink">
+            What do you need?
           </h2>
-          <p className="mt-3 max-w-2xl text-pretty text-white/90">
-            Whether you need solar for your home, backup power for your business
-            or professional electrical engineering support, we can help you
-            determine the right solution.
-          </p>
-          <p className="font-display mt-4 text-base font-semibold text-white">
-            Let&apos;s design the right power solution for you.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button
-              href="/contact"
-              className="!text-accent !bg-white hover:!bg-teal-50"
-            >
-              Request a site assessment
-            </Button>
-            <Button
-              href={`https://wa.me/${siteConfig.whatsapp}`}
-              variant="secondary"
-              className="!border-white/35 !bg-white/10 !text-white hover:!border-white/60 hover:!bg-white/15"
-            >
-              WhatsApp an engineer
-            </Button>
-          </div>
+          <ul className="mt-10 grid gap-5 md:grid-cols-3" role="list">
+            {services.map((service) => (
+              <li key={service.id}>
+                <Link
+                  href={`/services#${service.id}`}
+                  className="group relative isolate flex aspect-[4/3] items-end overflow-hidden rounded-lg p-6 text-white md:aspect-[3/4]"
+                >
+                  <Image
+                    src={service.image.src}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="-z-20 object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(0,26,16,0.94)_0%,rgba(0,26,16,0.6)_38%,transparent_70%)]"
+                  />
+                  <span>
+                    <span className="font-display block text-2xl font-bold">
+                      {service.title}
+                    </span>
+                    <span className="mt-1 block text-white/85">
+                      {service.promise}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
+
+      <section
+        className="safe-px section-y border-border border-y bg-white"
+        aria-labelledby="projects-heading"
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="projects-heading" className="h-section text-ink">
+              Recent work
+            </h2>
+            <Link href="/projects" className={moreLink}>
+              All projects →
+            </Link>
+          </div>
+          <ul
+            className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+            role="list"
+          >
+            {projects.map((project) => (
+              <li key={project.id}>
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="safe-px section-y" aria-labelledby="steps-heading">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="steps-heading" className="h-section text-ink">
+            How it works
+          </h2>
+          <ol className="mt-10 grid gap-8 sm:grid-cols-3">
+            {steps.map((step, index) => (
+              <li key={step.title} className="border-accent border-t-2 pt-5">
+                <h3 className="font-display text-ink text-xl font-semibold">
+                  <span className="text-muted mr-3">{index + 1}</span>
+                  {step.title}
+                </h3>
+                <p className="text-muted mt-2">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          <ul
+            className="border-border mt-16 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 border-t pt-10"
+            role="list"
+            aria-label="Equipment brands we install"
+          >
+            {brands.map((brand) => (
+              <li key={brand.id}>
+                <Image
+                  src={brand.logo}
+                  alt={brand.fullName}
+                  width={140}
+                  height={36}
+                  className="h-7 w-auto object-contain mix-blend-multiply grayscale"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaBand />
     </SiteShell>
   );
 }

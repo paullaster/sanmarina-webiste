@@ -2,14 +2,13 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 import { featuredProjects } from "@/lib/content";
-import { BrandMediaCard } from "@/components/BrandMediaCard";
-import { Button } from "@/components/Button";
+import { ProjectCard } from "@/components/ProjectCard";
 
 const filters = [
-  { id: "all", label: "All projects" },
+  { id: "all", label: "All" },
   { id: "residential", label: "Residential" },
   { id: "commercial", label: "Commercial" },
-  { id: "electrical", label: "Electrical projects" },
+  { id: "electrical", label: "Electrical" },
 ] as const;
 
 type FilterId = (typeof filters)[number]["id"];
@@ -55,7 +54,7 @@ export function ProjectsBrowser() {
 
   return (
     <>
-      <nav aria-label="Project filters" className="mt-8 flex flex-wrap gap-2">
+      <nav aria-label="Project filters" className="flex flex-wrap gap-2">
         {filters.map((filter) => {
           const isActive = active === filter.id;
           return (
@@ -63,7 +62,7 @@ export function ProjectsBrowser() {
               key={filter.id}
               type="button"
               onClick={() => setFilter(filter.id)}
-              className={`font-display inline-flex min-h-10 items-center rounded-lg border px-3 text-sm transition-colors ${
+              className={`font-display inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors ${
                 isActive
                   ? "border-accent bg-accent text-white"
                   : "border-border text-muted hover:border-accent hover:text-accent"
@@ -76,19 +75,13 @@ export function ProjectsBrowser() {
         })}
       </nav>
 
-      <ul className="mt-10 grid gap-5 sm:grid-cols-2" role="list">
+      <ul
+        className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+        role="list"
+      >
         {projects.map((project) => (
           <li key={project.id}>
-            <BrandMediaCard
-              href={`/projects/${project.id}`}
-              image={project.image}
-              title={project.title}
-              description={project.summary}
-              eyebrow={project.capacity ?? project.category}
-              meta={`${project.location} · ${project.sector}`}
-              cta="View project"
-              imageHeightClassName="h-52 sm:h-56"
-            />
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>
@@ -106,10 +99,6 @@ export function ProjectsBrowser() {
           .
         </p>
       ) : null}
-
-      <div className="mt-10">
-        <Button href="/contact">Start a project</Button>
-      </div>
     </>
   );
 }

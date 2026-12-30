@@ -1,11 +1,9 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
-import { contactProjectTypes } from "@/lib/content";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { contactProjectTypes, services } from "@/lib/content";
 import { Button } from "@/components/Button";
 import { trackEvent } from "@/lib/analytics";
-
-const projectTypes = contactProjectTypes;
 
 const fieldClass =
   "border-border bg-bg-elevated text-ink focus:border-accent focus:ring-accent/20 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none transition focus:ring-2";
@@ -20,15 +18,22 @@ export function ContactForm() {
   const [errorMessage, setErrorMessage] = useState("");
   const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
+  const serviceRef = useRef<HTMLSelectElement>(null);
+
+  // Preselect the service from /contact?service=…
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("service");
+    const match = services.find((service) => service.id === id);
+    if (match && serviceRef.current) serviceRef.current.value = match.title;
+  }, []);
+
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage("");
 
     if (!accessKey) {
       setStatus("error");
-      setErrorMessage(
-        "Form is not connected yet. Add NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY to your environment.",
-      );
+      setErrorMessage("The form is unavailable. Please call or WhatsApp us.");
       return;
     }
 
@@ -46,12 +51,10 @@ export function ContactForm() {
       subject: "SM Engineering Limited — site assessment request",
       from_name: "SM Engineering Limited Website",
       name: String(formData.get("name") ?? ""),
-      email: String(formData.get("email") ?? ""),
       phone: String(formData.get("phone") ?? ""),
       location: String(formData.get("location") ?? ""),
       project_type: String(formData.get("project_type") ?? ""),
       monthly_bill: String(formData.get("monthly_bill") ?? ""),
-      existing_solar: String(formData.get("existing_solar") ?? ""),
       message: String(formData.get("message") ?? ""),
     };
 
@@ -75,7 +78,7 @@ export function ContactForm() {
         setStatus("error");
         setErrorMessage(
           result.message ??
-            "Something went wrong. Please try again or email us.",
+            "Something went wrong. Please try again or call us.",
         );
         return;
       }
@@ -88,9 +91,7 @@ export function ContactForm() {
       });
     } catch {
       setStatus("error");
-      setErrorMessage(
-        "Could not send right now. Please try again or email us directly.",
-      );
+      setErrorMessage("Could not send. Please try again or call us.");
     }
   }
 
@@ -105,8 +106,7 @@ export function ContactForm() {
           Thank you — we received your request.
         </h3>
         <p className="text-muted mt-2 text-sm leading-relaxed text-pretty">
-          Our team will review your details and get back to you shortly. If it
-          is urgent, WhatsApp or call us and we will prioritise your message.
+          We&apos;ll be in touch. Urgent? WhatsApp or call us.
         </p>
         <Button
           type="button"
@@ -154,7 +154,7 @@ export function ContactForm() {
 
       <div className="sm:col-span-1">
         <label htmlFor={`${formId}-phone`} className={labelClass}>
-          Phone number*
+          Phone*
         </label>
         <input
           id={`${formId}-phone`}
@@ -164,20 +164,6 @@ export function ContactForm() {
           autoComplete="tel"
           className={fieldClass}
           placeholder="+254 7…"
-        />
-      </div>
-
-      <div className="sm:col-span-1">
-        <label htmlFor={`${formId}-email`} className={labelClass}>
-          Email
-        </label>
-        <input
-          id={`${formId}-email`}
-          name="email"
-          type="email"
-          autoComplete="email"
-          className={fieldClass}
-          placeholder="you@example.com"
         />
       </div>
 
@@ -198,19 +184,20 @@ export function ContactForm() {
 
       <div className="sm:col-span-1">
         <label htmlFor={`${formId}-project`} className={labelClass}>
-          Project type*
+          I need*
         </label>
         <select
           id={`${formId}-project`}
+          ref={serviceRef}
           name="project_type"
           required
           className={fieldClass}
           defaultValue=""
         >
           <option value="" disabled>
-            Select a project type
+            Choose one
           </option>
-          {projectTypes.map((type) => (
+          {contactProjectTypes.map((type) => (
             <option key={type} value={type}>
               {type}
             </option>
@@ -220,7 +207,7 @@ export function ContactForm() {
 
       <div className="sm:col-span-1">
         <label htmlFor={`${formId}-bill`} className={labelClass}>
-          Approximate monthly electricity bill
+          Monthly power bill
         </label>
         <input
           id={`${formId}-bill`}
@@ -232,31 +219,14 @@ export function ContactForm() {
       </div>
 
       <div className="sm:col-span-2">
-        <label htmlFor={`${formId}-solar`} className={labelClass}>
-          Existing solar system?
-        </label>
-        <select
-          id={`${formId}-solar`}
-          name="existing_solar"
-          className={fieldClass}
-          defaultValue="No"
-        >
-          <option value="No">No</option>
-          <option value="Yes">Yes</option>
-        </select>
-      </div>
-
-      <div className="sm:col-span-2">
         <label htmlFor={`${formId}-message`} className={labelClass}>
-          Tell us about your requirement*
+          Anything else?
         </label>
         <textarea
           id={`${formId}-message`}
           name="message"
-          required
-          rows={4}
+          rows={3}
           className={`${fieldClass} resize-y`}
-          placeholder="Describe your site, goals, or challenges…"
         />
       </div>
 
@@ -271,17 +241,14 @@ export function ContactForm() {
       ) : null}
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-muted text-xs leading-relaxed">
-          Submissions are delivered to our inbox. We&apos;ll only use your
-          details to respond to this request.
-        </p>
+        <p className="text-muted text-xs">We only use your details to reply.</p>
         <Button
           type="submit"
           className="w-full sm:w-auto"
           disabled={status === "submitting"}
           aria-busy={status === "submitting"}
         >
-          {status === "submitting" ? "Sending…" : "Submit request"}
+          {status === "submitting" ? "Sending…" : "Get my quote"}
         </Button>
       </div>
     </form>
