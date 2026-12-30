@@ -14,7 +14,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="safe-px border-border border-t bg-white pt-12 pb-24 sm:pb-8">
+    <footer className="safe-px border-border border-t bg-white pt-12 pb-24">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -31,15 +31,17 @@ export function SiteFooter() {
           </div>
           <nav aria-label="Footer">
             <ul className="flex flex-col items-start" role="list">
-              {[...navLinks, { href: "/contact", label: "Contact" }].map(
-                (link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className={linkClass}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ),
-              )}
+              {[
+                ...navLinks,
+                { href: "/faqs", label: "FAQs" },
+                { href: "/contact", label: "Contact" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
           <address className="flex flex-col items-start not-italic">

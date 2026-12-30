@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "@/components/CartProvider";
-import type { StoreProduct } from "@/components/ProductCatalog";
-
-const apiBase = process.env.NEXT_PUBLIC_QSELL_API_URL?.replace(/\/$/, "");
+import { formatPrice, STORE_URL, type StoreProduct } from "@/lib/store";
 
 function isProduct(value: unknown): value is StoreProduct {
   if (typeof value !== "object" || value === null) return false;
@@ -27,15 +25,6 @@ function isProduct(value: unknown): value is StoreProduct {
   );
 }
 
-function priceText(price: number | undefined): string {
-  if (price === undefined || !Number.isFinite(price)) return "Price on request";
-  return new Intl.NumberFormat("en-KE", {
-    style: "currency",
-    currency: "KES",
-    maximumFractionDigits: 2,
-  }).format(price);
-}
-
 export function ShopProductDetails() {
   const [product, setProduct] = useState<StoreProduct | null>(null);
   const [image, setImage] = useState("");
@@ -50,14 +39,6 @@ export function ShopProductDetails() {
     const loadProduct = async () => {
       await Promise.resolve();
       if (controller.signal.aborted) return;
-      if (!apiBase) {
-        setError(
-          "Product details are not configured yet. Please return to Our Shop or contact us.",
-        );
-        setLoading(false);
-        return;
-      }
-
       const slug = new URLSearchParams(window.location.search).get("slug");
       if (slug === null || slug.length === 0 || slug.length > 160) {
         setError("We could not find that product. Please return to Our Shop.");
@@ -67,7 +48,7 @@ export function ShopProductDetails() {
 
       try {
         const response = await fetch(
-          `${apiBase}/api/store/products/${encodeURIComponent(slug)}`,
+          `${STORE_URL}/api/store/products/${encodeURIComponent(slug)}`,
           {
             signal: controller.signal,
             headers: { Accept: "application/json" },
@@ -206,7 +187,7 @@ export function ShopProductDetails() {
           <p className="text-muted mt-2">Brand: {product.brand}</p>
         ) : null}
         <p className="font-display text-ink mt-5 text-2xl font-bold">
-          {priceText(product.price)}
+          {formatPrice(product.price)}
         </p>
         <p className="text-muted mt-2 text-sm">
           {product.stockQuantity > 0
@@ -284,7 +265,7 @@ export function ShopProductDetails() {
           )}
           <a
             className="border-accent text-accent hover:bg-bg-muted inline-flex min-h-12 items-center justify-center rounded-md border px-5 py-3 text-sm font-semibold"
-            href={`${apiBase}/product/${encodeURIComponent(product.slug)}`}
+            href={`${STORE_URL}/product/${encodeURIComponent(product.slug)}`}
             rel="noopener noreferrer"
             target="_blank"
           >

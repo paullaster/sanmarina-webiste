@@ -6,17 +6,7 @@ import { company, navLinks } from "@/lib/content";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/Button";
 import { useCart } from "@/components/CartProvider";
-
-const qsellOrigin = process.env.NEXT_PUBLIC_QSELL_API_URL?.replace(/\/$/, "");
-
-function cartPrice(price: number | undefined): string {
-  if (price === undefined || !Number.isFinite(price)) return "Price on request";
-  return new Intl.NumberFormat("en-KE", {
-    style: "currency",
-    currency: "KES",
-    maximumFractionDigits: 2,
-  }).format(price);
-}
+import { checkoutUrl, formatPrice } from "@/lib/store";
 
 export function SiteHeader() {
   const { items, itemCount, removeFromCart, setQuantity, clearCart } =
@@ -29,12 +19,7 @@ export function SiteHeader() {
   const cartPanelRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
-  const checkoutHref =
-    qsellOrigin === undefined || items.length === 0
-      ? null
-      : `${qsellOrigin}/checkout?handoff=${encodeURIComponent(
-          JSON.stringify(items.map(({ id, quantity }) => ({ id, quantity }))),
-        )}`;
+  const checkoutHref = items.length === 0 ? null : checkoutUrl(items);
 
   const closeMenu = useCallback(() => {
     setOpen(false);
@@ -249,7 +234,7 @@ export function SiteHeader() {
                           {item.name}
                         </p>
                         <p className="text-muted mt-1 text-xs">
-                          {cartPrice(item.price)} / {item.baseUnitName}
+                          {formatPrice(item.price)} / {item.baseUnitName}
                         </p>
                         <div className="mt-2 flex items-center gap-2">
                           <button

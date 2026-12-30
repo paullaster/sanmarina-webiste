@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
+import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { SiteShell } from "@/components/SiteShell";
@@ -68,21 +69,8 @@ export default function FaqsPage() {
               >
                 {group.title}
               </h2>
-              <div className="divide-border border-border mt-4 divide-y border-y">
-                {group.items.map((item) => (
-                  <details key={item.question} className="group">
-                    <summary className="text-ink flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
-                      {item.question}
-                      <span
-                        aria-hidden="true"
-                        className="text-accent text-xl transition group-open:rotate-45"
-                      >
-                        +
-                      </span>
-                    </summary>
-                    <p className="text-muted pb-5">{item.answer}</p>
-                  </details>
-                ))}
+              <div className="mt-4">
+                <FaqList items={group.items} />
               </div>
             </section>
           ))}

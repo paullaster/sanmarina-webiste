@@ -1,327 +1,402 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { useCart } from "@/components/CartProvider";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+} from "react";
+import { ProductCard } from "@/components/ProductCard";
+import { fetchProducts, STORE_URL, type StoreProduct } from "@/lib/store";
 
-export type StoreProduct = {
-  id: string;
-  name: string;
-  description: string;
-  category: string;
-  brand?: string;
-  price?: number;
-  imageUrl: string;
-  additionalImages?: string[];
-  specifications?: { key: string; value: string }[];
-  stockQuantity: number;
-  baseUnitName: string;
-  slug: string;
-};
+const PAGE_SIZE = 24;
 
-type CatalogResponse = {
-  products: StoreProduct[];
-  pagination: { nextCursor: string | null; total: number };
-};
+const sorts = [
+  { id: "name", label: "Name: A to Z" },
+  { id: "price_asc", label: "Price: low to high" },
+  { id: "price_desc", label: "Price: high to low" },
+  { id: "newest", label: "Newest first" },
+] as const;
 
-const apiBase = process.env.NEXT_PUBLIC_QSELL_API_URL?.replace(/\/$/, "");
+const field =
+  "border-border bg-white text-ink min-h-11 w-full rounded-lg border px-3 text-sm";
 
-function isCatalogResponse(value: unknown): value is CatalogResponse {
-  if (typeof value !== "object" || value === null || !("products" in value)) {
-    return false;
+const slugify = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/* Filters live in the URL, so a filtered view can be shared or bookmarked. */
+function subscribe(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+
+function setParams(changes: Record<string, string>) {
+  const url = new URL(window.location.href);
+  for (const [key, value] of Object.entries(changes)) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
   }
-  return Array.isArray(value.products);
+  window.history.replaceState({}, "", url);
+  window.dispatchEvent(new Event("popstate"));
 }
 
-function formatPrice(price: number | undefined): string {
-  if (price === undefined || !Number.isFinite(price)) return "Price on request";
-  return new Intl.NumberFormat("en-KE", {
-    style: "currency",
-    currency: "KES",
-    maximumFractionDigits: 2,
-  }).format(price);
-}
+type Category = { slug: string; name: string; count: number };
 
-export function ProductCatalog() {
-  const [products, setProducts] = useState<StoreProduct[]>([]);
-  const [nextCursor, setNextCursor] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [cartMessage, setCartMessage] = useState("");
-  const sentinelRef = useRef<HTMLDivElement>(null);
-  const displayError = apiBase
-    ? error
-    : "The product catalogue is not configured yet. Please contact us for current availability.";
-
-  useEffect(() => {
-    if (!apiBase) return;
-
-    const controller = new AbortController();
-    fetch(`${apiBase}/api/store/products?sort=name`, {
-      signal: controller.signal,
-      headers: { Accept: "application/json" },
-    })
-      .then(async (response) => {
-        if (!response.ok) throw new Error("catalogue-unavailable");
-        const payload: unknown = await response.json();
-        if (!isCatalogResponse(payload)) throw new Error("catalogue-invalid");
-        setProducts(payload.products);
-        setNextCursor(payload.pagination?.nextCursor ?? null);
-      })
-      .catch((cause: unknown) => {
-        if (cause instanceof DOMException && cause.name === "AbortError")
-          return;
-        setError(
-          "We could not load the product catalogue right now. Please contact us for current availability.",
-        );
-      })
-      .finally(() => setLoading(false));
-
-    return () => controller.abort();
-  }, []);
-
-  const loadMore = useCallback(async () => {
-    if (!apiBase || nextCursor === null || loadingMore) return;
-    setLoadingMore(true);
-    setError(null);
-    try {
-      const url = new URL(`${apiBase}/api/store/products`);
-      url.searchParams.set("sort", "name");
-      url.searchParams.set("cursor", nextCursor);
-      const response = await fetch(url, {
-        headers: { Accept: "application/json" },
-      });
-      if (!response.ok) throw new Error("catalogue-unavailable");
-      const payload: unknown = await response.json();
-      if (!isCatalogResponse(payload)) throw new Error("catalogue-invalid");
-      setProducts((current) => [...current, ...payload.products]);
-      setNextCursor(payload.pagination?.nextCursor ?? null);
-    } catch {
-      setError("More products could not be loaded. Please try again.");
-    } finally {
-      setLoadingMore(false);
-    }
-  }, [loadingMore, nextCursor]);
-
-  useEffect(() => {
-    const sentinel = sentinelRef.current;
-    if (!sentinel || nextCursor === null || loading || loadingMore || error)
-      return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) void loadMore();
-      },
-      { rootMargin: "600px 0px" },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [error, loadMore, loading, loadingMore, nextCursor]);
+function Filters({
+  categories,
+  active,
+  min,
+  max,
+  bounds,
+}: {
+  categories: Category[];
+  active: string;
+  min: string;
+  max: string;
+  bounds: [number, number] | null;
+}) {
+  function applyPrice(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    setParams({
+      min: String(data.get("min") ?? ""),
+      max: String(data.get("max") ?? ""),
+    });
+  }
 
   return (
-    <div aria-live="polite" className="mt-8">
-      {loading && apiBase ? (
-        <p
-          className="text-muted border-border rounded-lg border bg-white p-6"
-          role="status"
-        >
-          Loading products…
-        </p>
-      ) : null}
-
-      {displayError ? (
-        <p
-          className="border-border text-muted rounded-lg border bg-white p-6 text-sm"
-          role="alert"
-        >
-          {displayError}
-        </p>
-      ) : null}
-
-      {!loading && !displayError && products.length === 0 ? (
-        <p className="text-muted border-border rounded-lg border bg-white p-6">
-          There are no products available to display right now. Please contact
-          us for assistance.
-        </p>
-      ) : null}
-
-      {products.length > 0 ? (
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" role="list">
-          {products.map((product) => (
-            <li key={product.id}>
-              <article className="brand-card relative flex h-full flex-col">
-                <Link
-                  aria-label={`View details for ${product.name}`}
-                  className="relative block aspect-square w-full overflow-hidden bg-white"
-                  href={`/shop/product?slug=${encodeURIComponent(product.slug)}`}
+    <div className="space-y-6">
+      <nav aria-label="Categories">
+        <h2 className="text-muted mb-2 px-1 text-xs font-bold tracking-wider uppercase">
+          Categories
+        </h2>
+        <ul className="space-y-0.5">
+          {[{ slug: "", name: "All products", count: 0 }, ...categories].map(
+            (category) => (
+              <li key={category.slug}>
+                <button
+                  type="button"
+                  aria-current={active === category.slug ? "page" : undefined}
+                  className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-lg px-3 text-left text-sm ${
+                    active === category.slug
+                      ? "bg-accent font-semibold text-white"
+                      : "text-ink hover:bg-bg-muted"
+                  }`}
+                  onClick={() => setParams({ category: category.slug })}
                 >
-                  {product.imageUrl ? (
-                    // The storefront uses contain so different product shapes remain fully visible.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      alt={product.name}
-                      className="h-full w-full object-contain p-3"
-                      decoding="async"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      src={product.imageUrl}
-                    />
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      className="bg-bg-muted absolute inset-3 rounded"
-                    />
-                  )}
-                </Link>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="font-display text-accent text-xs font-semibold tracking-[0.16em] uppercase">
-                    {product.category || product.brand || "Solar product"}
-                  </p>
-                  <h2 className="font-display text-ink mt-2 text-lg leading-snug font-bold">
-                    <Link
-                      className="hover:text-accent focus-visible:outline-accent rounded-sm after:absolute after:inset-0 after:z-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                      href={`/shop/product?slug=${encodeURIComponent(product.slug)}`}
-                    >
-                      {product.name}
-                    </Link>
-                  </h2>
-                  <p className="text-muted mt-2 line-clamp-3 text-sm leading-relaxed">
-                    {product.description}
-                  </p>
-                  <p className="font-display text-ink mt-4 text-xl font-bold">
-                    {formatPrice(product.price)}
-                  </p>
-                  <p className="text-muted mt-1 text-xs">
-                    {product.stockQuantity > 0
-                      ? `Available · sold per ${product.baseUnitName}`
-                      : "Availability confirmed on enquiry"}
-                  </p>
-                  <div className="relative z-10 mt-auto grid grid-cols-2 gap-2 pt-5">
-                    <div className="relative z-10">
-                      <ProductCartActions
-                        onMessage={setCartMessage}
-                        product={product}
-                      />
-                    </div>
-                    <a
-                      className="border-accent text-accent hover:bg-bg-muted inline-flex min-h-12 min-w-0 items-center justify-center rounded-md border px-2 py-3 text-sm font-semibold transition-colors sm:px-5"
-                      href={`${apiBase}/product/${encodeURIComponent(product.slug)}`}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      Buy now
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </li>
-          ))}
+                  <span className="truncate">{category.name}</span>
+                  {category.count ? (
+                    <span className="text-xs opacity-70">{category.count}</span>
+                  ) : null}
+                </button>
+              </li>
+            ),
+          )}
         </ul>
-      ) : null}
+      </nav>
 
-      <p className="sr-only" aria-live="polite" role="status">
-        {cartMessage}
-      </p>
-
-      {nextCursor !== null ? (
-        <div className="mt-8 min-h-12 text-center" ref={sentinelRef}>
-          {loadingMore ? (
-            <p className="text-muted p-3 text-sm" role="status">
-              Loading more products…
-            </p>
-          ) : null}
-          {error ? (
-            <button
-              className="border-accent text-accent hover:bg-bg-muted inline-flex min-h-12 items-center justify-center rounded-md border px-6 py-3 text-sm font-semibold"
-              onClick={() => void loadMore()}
-              type="button"
-            >
-              Try loading more
-            </button>
-          ) : null}
+      <form key={`${min}-${max}`} onSubmit={applyPrice}>
+        <h2 className="text-muted mb-2 px-1 text-xs font-bold tracking-wider uppercase">
+          Price
+        </h2>
+        <div className="grid grid-cols-2 gap-2">
+          {(
+            [
+              ["min", "Lowest price", min, bounds?.[0]],
+              ["max", "Highest price", max, bounds?.[1]],
+            ] as const
+          ).map(([name, label, value, hint]) => (
+            <label key={name} className="text-muted text-xs font-semibold">
+              {label}
+              <input
+                name={name}
+                type="number"
+                inputMode="numeric"
+                min={0}
+                defaultValue={value}
+                placeholder={hint?.toString()}
+                className={`${field} mt-1 font-normal`}
+              />
+            </label>
+          ))}
         </div>
-      ) : null}
+        <button
+          type="submit"
+          className="border-border-strong bg-bg text-ink hover:bg-bg-muted mt-2 min-h-11 w-full rounded-lg border text-sm font-semibold"
+        >
+          Apply (KES)
+        </button>
+      </form>
     </div>
   );
 }
 
-function ProductCartActions({
-  product,
-  onMessage,
-}: {
-  product: StoreProduct;
-  onMessage: (message: string) => void;
-}) {
-  const { items, addToCart, setQuantity } = useCart();
-  const cartItem = items.find((item) => item.id === product.id);
-  const add = () => {
-    addToCart({
-      id: product.id,
-      name: product.name,
-      slug: product.slug,
-      ...(product.price === undefined ? {} : { price: product.price }),
-      imageUrl: product.imageUrl,
-      baseUnitName: product.baseUnitName,
-    });
-  };
+export function ProductCatalog() {
+  const [products, setProducts] = useState<StoreProduct[] | null>(null);
+  const [newest, setNewest] = useState<string[]>([]);
+  const [failed, setFailed] = useState(false);
+  const [page, setPage] = useState({ key: "", size: PAGE_SIZE });
+  const search = useSyncExternalStore(
+    subscribe,
+    () => window.location.search,
+    () => "",
+  );
+  const params = new URLSearchParams(search);
+  const category = params.get("category") ?? "";
+  const query = params.get("q") ?? "";
+  const min = params.get("min") ?? "";
+  const max = params.get("max") ?? "";
+  const inStock = params.get("stock") === "1";
+  const sort = params.get("sort") ?? "name";
 
-  if (!cartItem) {
-    return (
-      <button
-        className="bg-accent hover:bg-accent-deep inline-flex min-h-12 w-full items-center justify-center rounded-md px-2 py-3 text-sm font-semibold text-white transition-colors sm:px-5"
-        onClick={() => {
-          add();
-          onMessage(`${product.name} added to your cart.`);
-        }}
-        type="button"
-      >
-        Add to cart
-      </button>
-    );
-  }
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchProducts("name", controller.signal)
+      .then(setProducts)
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      });
+    return () => controller.abort();
+  }, []);
+
+  // "Newest" order is only known to the store, so ask it when needed.
+  useEffect(() => {
+    if (sort !== "newest") return;
+    const controller = new AbortController();
+    fetchProducts("newest", controller.signal)
+      .then((list) => setNewest(list.map((product) => product.id)))
+      .catch(() => {});
+    return () => controller.abort();
+  }, [sort]);
+
+  const categories = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const product of products ?? []) {
+      if (!product.category) continue;
+      counts.set(product.category, (counts.get(product.category) ?? 0) + 1);
+    }
+    return [...counts]
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([name, count]) => ({ slug: slugify(name), name, count }));
+  }, [products]);
+
+  const bounds = useMemo((): [number, number] | null => {
+    const prices = (products ?? []).flatMap((p) => p.price ?? []);
+    return prices.length ? [Math.min(...prices), Math.max(...prices)] : null;
+  }, [products]);
+
+  const results = useMemo(() => {
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = (products ?? []).filter((p) => {
+      const text = `${p.name} ${p.category} ${p.brand ?? ""}`.toLowerCase();
+      return (
+        (!category || slugify(p.category) === category) &&
+        words.every((word) => text.includes(word)) &&
+        (!inStock || p.stockQuantity > 0) &&
+        (!min || (p.price !== undefined && p.price >= Number(min))) &&
+        (!max || (p.price !== undefined && p.price <= Number(max)))
+      );
+    });
+    if (sort === "price_asc")
+      list.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+    if (sort === "price_desc")
+      list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+    if (sort === "newest")
+      list.sort((a, b) => newest.indexOf(a.id) - newest.indexOf(b.id));
+    return list;
+  }, [products, newest, category, query, inStock, min, max, sort]);
+
+  // A changed filter starts again from the first page.
+  const size = page.key === search ? page.size : PAGE_SIZE;
+  const shown = results.slice(0, size);
+  const heading =
+    categories.find((item) => item.slug === category)?.name ?? "All products";
+  const chips: { label: string; clear: Record<string, string> }[] = [];
+  if (category) chips.push({ label: heading, clear: { category: "" } });
+  if (query) chips.push({ label: `“${query}”`, clear: { q: "" } });
+  if (min) chips.push({ label: `From KES ${min}`, clear: { min: "" } });
+  if (max) chips.push({ label: `Up to KES ${max}`, clear: { max: "" } });
+
+  const filters = (
+    <Filters
+      categories={categories}
+      active={category}
+      min={min}
+      max={max}
+      bounds={bounds}
+    />
+  );
 
   return (
-    <div
-      aria-label={`${cartItem.quantity} ${product.name} in cart`}
-      className="border-accent flex min-h-12 items-center justify-center rounded-md border-2 px-1 sm:px-2 md:justify-between"
-    >
-      <span className="text-accent hidden text-sm font-semibold md:inline">
-        In cart
-      </span>
-      <div className="flex items-center gap-0.5">
-        <button
-          aria-label={`Remove one ${product.name} from cart`}
-          className="text-accent border-border inline-flex h-10 w-10 items-center justify-center rounded-md border text-lg"
-          onClick={() => {
-            setQuantity(product.id, cartItem.quantity - 1);
-            onMessage(
-              cartItem.quantity === 1
-                ? `${product.name} removed from your cart.`
-                : `Quantity updated for ${product.name}.`,
-            );
-          }}
-          type="button"
+    <div className="space-y-4">
+      <div className="flex gap-2">
+        <label className="sr-only" htmlFor="shop-category">
+          Category
+        </label>
+        <select
+          id="shop-category"
+          className={`${field} !w-36 shrink-0 font-semibold sm:!w-52`}
+          value={category}
+          onChange={(event) => setParams({ category: event.target.value })}
         >
-          −
-        </button>
-        <span
-          aria-label={`${cartItem.quantity} ${product.name} in cart`}
-          className="text-ink min-w-4 text-center text-sm font-bold tabular-nums"
-        >
-          {cartItem.quantity}
-        </span>
-        <button
-          aria-label={`Add one ${product.name} to cart`}
-          className="bg-accent inline-flex h-10 w-10 items-center justify-center rounded-md text-lg text-white"
-          onClick={() => {
-            add();
-            onMessage(`Quantity updated for ${product.name}.`);
-          }}
-          type="button"
-        >
-          +
-        </button>
+          <option value="">Categories</option>
+          {categories.map((item) => (
+            <option key={item.slug} value={item.slug}>
+              {item.name} ({item.count})
+            </option>
+          ))}
+        </select>
+        <label className="sr-only" htmlFor="shop-search">
+          Search products
+        </label>
+        <input
+          id="shop-search"
+          type="search"
+          className={field}
+          placeholder="Search products"
+          value={query}
+          onChange={(event) => setParams({ q: event.target.value })}
+        />
+      </div>
+
+      <div className="space-y-4 min-[1000px]:flex min-[1000px]:items-start min-[1000px]:gap-6 min-[1000px]:space-y-0">
+        <details className="border-border rounded-xl border bg-white min-[1000px]:hidden">
+          <summary className="text-ink flex min-h-11 cursor-pointer items-center px-4 text-sm font-semibold">
+            Filters
+          </summary>
+          <div className="border-border border-t p-3">{filters}</div>
+        </details>
+        <aside className="border-border sticky top-28 hidden w-56 shrink-0 rounded-xl border bg-white p-3 min-[1000px]:block lg:w-60">
+          {filters}
+        </aside>
+
+        <div className="min-w-0 flex-1 space-y-4">
+          <h1
+            id="shop-title"
+            className="font-display text-ink text-2xl font-bold"
+          >
+            {heading}
+          </h1>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p role="status" className="text-muted text-sm">
+              {products
+                ? `${results.length} ${results.length === 1 ? "product" : "products"}`
+                : ""}
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <label className="text-ink flex min-h-11 items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  className="accent-accent h-5 w-5"
+                  checked={inStock}
+                  onChange={(event) =>
+                    setParams({ stock: event.target.checked ? "1" : "" })
+                  }
+                />
+                In stock only
+              </label>
+              <label className="sr-only" htmlFor="shop-sort">
+                Sort by
+              </label>
+              <select
+                id="shop-sort"
+                className={`${field} sm:w-56`}
+                value={sort}
+                onChange={(event) => setParams({ sort: event.target.value })}
+              >
+                {sorts.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {chips.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {chips.map((chip) => (
+                <button
+                  key={chip.label}
+                  type="button"
+                  className="border-border text-ink min-h-9 rounded-full border bg-white px-3 text-sm"
+                  aria-label={`Remove filter ${chip.label}`}
+                  onClick={() => setParams(chip.clear)}
+                >
+                  {chip.label} <span aria-hidden="true">×</span>
+                </button>
+              ))}
+              <button
+                type="button"
+                className="text-accent min-h-9 px-2 text-sm font-semibold underline underline-offset-4"
+                onClick={() =>
+                  setParams({ category: "", q: "", min: "", max: "" })
+                }
+              >
+                Clear all
+              </button>
+            </div>
+          ) : null}
+
+          {failed ? (
+            <p
+              role="alert"
+              className="border-border rounded-xl border bg-white p-6"
+            >
+              We couldn&apos;t load the products.{" "}
+              <a
+                className="text-accent font-semibold underline underline-offset-4"
+                href={STORE_URL}
+              >
+                Open the online store
+              </a>
+            </p>
+          ) : !products ? (
+            <p
+              role="status"
+              className="border-border rounded-xl border bg-white p-6"
+            >
+              Loading products…
+            </p>
+          ) : results.length === 0 ? (
+            <p className="border-border rounded-xl border bg-white p-6">
+              No products match these filters.
+            </p>
+          ) : (
+            <>
+              <ul
+                aria-label="Products"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4"
+              >
+                {shown.map((product) => (
+                  <li key={product.id}>
+                    <ProductCard product={product} />
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-4 text-center">
+                <p className="text-muted text-sm">
+                  Showing {shown.length} of {results.length}
+                </p>
+                {shown.length < results.length ? (
+                  <button
+                    type="button"
+                    className="border-border-strong text-ink hover:bg-bg-muted mt-2 min-h-11 rounded-lg border bg-white px-5 text-sm font-semibold"
+                    onClick={() =>
+                      setPage({ key: search, size: size + PAGE_SIZE })
+                    }
+                  >
+                    Show more products
+                  </button>
+                ) : null}
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
+import { FaqList } from "@/components/FaqList";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -14,6 +15,7 @@ import {
   steps,
   technologyPartners,
 } from "@/lib/content";
+import { faqItems } from "@/lib/faq";
 import { buildHomeJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -34,6 +36,13 @@ const brandIds: readonly string[] = [
   "solis",
   "huawei",
   "dyness",
+];
+
+const topQuestions: readonly string[] = [
+  "How much does solar cost?",
+  "What size system do I need?",
+  "How big should my battery be?",
+  "Where do you work?",
 ];
 
 const moreLink =
@@ -110,7 +119,28 @@ export default function Home() {
       </section>
 
       <section
-        className="safe-px section-y border-border border-y bg-white"
+        className="safe-px section-y border-border border-t bg-white"
+        aria-labelledby="faq-heading"
+      >
+        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <div>
+            <h2 id="faq-heading" className="h-section text-ink">
+              Common questions
+            </h2>
+            <Link href="/faqs" className={`${moreLink} mt-3`}>
+              All FAQs →
+            </Link>
+          </div>
+          <FaqList
+            items={faqItems.filter((item) =>
+              topQuestions.includes(item.question),
+            )}
+          />
+        </div>
+      </section>
+
+      <section
+        className="safe-px section-y border-border border-y"
         aria-labelledby="projects-heading"
       >
         <div className="mx-auto max-w-6xl">

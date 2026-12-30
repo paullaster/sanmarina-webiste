@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { siteConfig } from "@/lib/seo";
 import { trackEvent } from "@/lib/analytics";
 
@@ -7,7 +8,7 @@ export function MobileStickyCta() {
   return (
     <div className="safe-px border-border bg-bg-elevated/95 fixed inset-x-0 bottom-0 z-40 border-t backdrop-blur-sm sm:hidden">
       <div
-        className="mx-auto grid max-w-6xl grid-cols-2 gap-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        className="mx-auto grid max-w-6xl grid-cols-3 gap-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
         role="group"
         aria-label="Quick contact actions"
       >
@@ -27,6 +28,12 @@ export function MobileStickyCta() {
         >
           Call
         </a>
+        <Link
+          href="/faqs"
+          className="bg-sun text-accent-deep font-display inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-bold"
+        >
+          FAQs
+        </Link>
       </div>
     </div>
   );

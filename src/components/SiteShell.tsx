@@ -1,3 +1,4 @@
+import { FaqButton } from "@/components/FaqButton";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { MobileStickyCta } from "@/components/MobileStickyCta";
@@ -22,6 +23,7 @@ export function SiteShell({
         {children}
       </main>
       <SiteFooter />
+      <FaqButton />
       <MobileStickyCta />
     </>
   );

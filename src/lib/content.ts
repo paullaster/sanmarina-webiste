@@ -151,7 +151,6 @@ export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/shop", label: "Shop" },
-  { href: "/faqs", label: "FAQs" },
   { href: "/about", label: "About" },
 ] as const;
 
