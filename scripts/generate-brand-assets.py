@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build logo, favicon, PWA, tile and Open Graph variants from the SM mark."""
+"""Build logo and Open Graph variants from the SM mark.
+
+Icons and tiles come from scripts/generate-icons.py.
+"""
 
 from __future__ import annotations
 
@@ -189,27 +192,6 @@ def compose_og_square(logo: Image.Image) -> Image.Image:
     return bg.convert("RGBA")
 
 
-def write_safari_svg(path: Path) -> None:
-    path.write_text(
-        """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" aria-label="SM Solar">
-  <path fill="#000" d="M9.15.4 3.05 8.35h3.7L4.7 15.6 13.1 6.7H9.15L12.2.4z"/>
-</svg>
-""",
-        encoding="utf-8",
-    )
-
-
-def write_favicon_svg(path: Path) -> None:
-    path.write_text(
-        """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SM Solar & Electrical">
-  <rect width="64" height="64" rx="14" fill="#004126"/>
-  <path fill="#fe9a01" d="M36.2 10 20.4 32.2h10.2L24.6 54 44.8 30.4H33.8L41.8 10z"/>
-</svg>
-""",
-        encoding="utf-8",
-    )
-
-
 def write_og_svg(path: Path) -> None:
     path.write_text(
         """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="ogTitle ogDesc">
@@ -222,23 +204,6 @@ def write_og_svg(path: Path) -> None:
   <text x="72" y="458" font-family="Sora, Lato, Arial, sans-serif" font-size="26" font-weight="600" fill="#fe9a01">Engineered Power. Reliable Results.</text>
   <text x="72" y="556" font-family="Manrope, Lato, Arial, sans-serif" font-size="16" font-weight="700" fill="#dce8e0">SM Solar &amp; Electrical · San Marina Engineering Limited</text>
 </svg>
-""",
-        encoding="utf-8",
-    )
-
-
-def write_browserconfig(path: Path) -> None:
-    path.write_text(
-        """<?xml version="1.0" encoding="utf-8"?>
-<browserconfig>
-  <msapplication>
-    <tile>
-      <square150x150logo src="/mstile-150x150.png"/>
-      <square310x310logo src="/mstile-310x310.png"/>
-      <TileColor>#004126</TileColor>
-    </tile>
-  </msapplication>
-</browserconfig>
 """,
         encoding="utf-8",
     )
@@ -262,33 +227,6 @@ def main() -> None:
     opaque_mark = Image.new("RGBA", transparent.size, (*WHITE, 255))
     opaque_mark.paste(transparent, (0, 0), transparent)
 
-    squares = {
-        PUBLIC / "favicon-16.png": (16, 0.08),
-        PUBLIC / "favicon-32.png": (32, 0.10),
-        PUBLIC / "favicon-48.png": (48, 0.10),
-        PUBLIC / "favicon.png": (32, 0.10),
-        PUBLIC / "apple-touch-icon.png": (180, 0.12),
-        PUBLIC / "apple-touch-icon-precomposed.png": (180, 0.12),
-        PUBLIC / "icon-192.png": (192, 0.12),
-        PUBLIC / "icon-512.png": (512, 0.12),
-        PUBLIC / "mstile-150x150.png": (150, 0.14),
-        PUBLIC / "mstile-310x310.png": (310, 0.14),
-    }
-    for path, (size, pad) in squares.items():
-        icon = letterbox(opaque_mark, size, bg=(*WHITE, 255), padding=pad)
-        save_png(icon.convert("RGBA"), path)
-
-    maskable = letterbox(opaque_mark, 512, bg=(*WHITE, 255), padding=0.20)
-    save_png(maskable, PUBLIC / "icon-maskable-512.png")
-
-    ico = letterbox(opaque_mark, 48, padding=0.10).convert("RGBA")
-    ico.save(
-        PUBLIC / "favicon.ico",
-        format="ICO",
-        sizes=[(16, 16), (32, 32), (48, 48)],
-    )
-    ico.save(APP / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
-
     og = compose_og_landscape(opaque_mark)
     square = compose_og_square(opaque_mark)
     save_png(og, PUBLIC / "og.png")
@@ -297,12 +235,7 @@ def main() -> None:
     save_webp(og.convert("RGB"), PUBLIC / "og.webp")
     save_webp(square.convert("RGB"), PUBLIC / "og-square.webp")
 
-    write_safari_svg(PUBLIC / "safari-pinned-tab.svg")
-    write_favicon_svg(PUBLIC / "favicon.svg")
     write_og_svg(PUBLIC / "og.svg")
-    write_browserconfig(PUBLIC / "browserconfig.xml")
-    write_favicon_svg(PUBLIC / "apple-touch-icon.svg")
-
     uuid_logo = PUBLIC / "logo-1791742266496-afe6386b-b412-4eb6-95fa-5d0337f20e72.png"
     if uuid_logo.exists():
         uuid_logo.unlink()
